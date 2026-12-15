@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Portfolio วPA ปีงบประมาณ 2570 | นายจรัล จันทิพย์ โรงเรียนบ้านป่าขุย</title>
+
+  <!-- Favicon โลโก้โรงเรียนบ้านป่าขุย -->
+  <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="pakhui292x396.jpg" />
+
+  <!-- Google Fonts: Prompt (Headings & UI) + Sarabun (Academic Body Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#091A2B',
+              900: '#0F294A',
+              800: '#1E3A5F',
+              700: '#2A4D7A',
+              100: '#E6EEF6',
+              50: '#F2F6FA',
+            },
+            gold: {
+              700: '#9A6F08',
+              600: '#B8860B',
+              500: '#D97706',
+              400: '#F59E0B',
+              100: '#FEF3C7',
+              50: '#FFFBEB',
+            }
+          },
+          fontFamily: {
+            sans: ['"Sarabun"', 'sans-serif'],
+            heading: ['"Prompt"', 'sans-serif'],
+            body: ['"Sarabun"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Print Styling for Academic Report */
+    #print-header {
+      display: none;
+    }
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      #print-header {
+        display: flex !important;
+      }
+      #sidebar, #top-header, .no-print, #toast-container, #modal-backdrop {
+        display: none !important;
+      }
+      #main-wrapper {
+        margin-left: 0 !important;
+        padding: 0 !important;
+      }
+      #main-content {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-100 selection:text-navy-900">
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity" onclick="toggleSidebar(false)"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-72 bg-navy-900 text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl">
+    <!-- Brand / School Header with Official Transparent Logo -->
+    <div class="p-4 border-b border-navy-800 flex items-center gap-3">
+      <div class="school-logo-slot w-10 h-12 flex items-center justify-center shrink-0">
+        <img
+          src="pakhui292x396.jpg"
+          alt="ตราโรงเรียนบ้านป่าขุย"
+          class="school-logo-img w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+        />
+      </div>
+      <div class="min-w-0">
+        <div class="font-heading font-bold text-sm tracking-wide text-white truncate">โรงเรียนบ้านป่าขุย</div>
+        <div class="text-xs text-gold-400 font-semibold truncate">วPA ปีงบประมาณ 2570</div>
+        <div class="text-[10px] text-slate-300 truncate">สพป.เชียงใหม่ เขต 1</div>
+      </div>
+      <button class="lg:hidden ml-auto text-slate-300 hover:text-white p-1" onclick="toggleSidebar(false)" aria-label="ปิดเมนู">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto py-3 px-2 space-y-1 font-heading text-sm"></nav>
+
+    <!-- Sidebar Footer: Data JSON Tools, Print & Profile Info -->
+    <div class="p-4 border-t border-navy-800 bg-navy-950/40 space-y-2.5">
+      <!-- Teacher Tools: Export/Import data.json & Change Logo -->
+      <div id="sidebar-teacher-tools" class="space-y-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="exportDataJson()" title="ส่งออกไฟล์ data.json เพื่อนำไปอัปโหลดขึ้น GitHub/Vercel" class="py-2 px-2.5 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-heading font-semibold text-[11px] flex items-center justify-center gap-1.5 transition shadow-sm">
+            <i class="fa-solid fa-file-export"></i>
+            <span>ส่งออก JSON</span>
+          </button>
+          <label title="นำเข้าไฟล์ data.json เดิม" class="cursor-pointer py-2 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 font-heading font-medium text-[11px] flex items-center justify-center gap-1.5 transition border border-navy-700">
+            <i class="fa-solid fa-file-import text-gold-400"></i>
+            <span>นำเข้า JSON</span>
+            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="importDataJson(event)" />
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <label title="เปลี่ยนรูปโลโก้โรงเรียน" class="cursor-pointer py-1.5 px-2 rounded-xl bg-navy-800/70 hover:bg-navy-700 text-slate-300 hover:text-white font-heading text-[11px] flex items-center justify-center gap-1.5 transition border border-navy-700/60">
+            <i class="fa-solid fa-image text-gold-400"></i>
+            <span class="truncate">โลโก้โรงเรียน</span>
+            <input type="file" id="logo-upload-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+          </label>
+          <label title="เปลี่ยนรูปโปรไฟล์ครู" class="cursor-pointer py-1.5 px-2 rounded-xl bg-navy-800/70 hover:bg-navy-700 text-slate-300 hover:text-white font-heading text-[11px] flex items-center justify-center gap-1.5 transition border border-navy-700/60">
+            <i class="fa-solid fa-user-tie text-gold-400"></i>
+            <span class="truncate">รูปโปรไฟล์</span>
+            <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </label>
+        </div>
+        <button onclick="openChangePinModal()" title="ตั้งรหัสผ่านใหม่สำหรับเข้าโหมดครูผู้สอน" class="w-full py-1.5 px-2.5 rounded-xl bg-navy-800/50 hover:bg-navy-700 text-slate-300 hover:text-white font-heading text-[11px] flex items-center justify-center gap-1.5 transition border border-navy-700/50">
+          <i class="fa-solid fa-key text-gold-400"></i>
+          <span>เปลี่ยนรหัสผ่านครูผู้สอน</span>
+        </button>
+      </div>
+
+      <button onclick="window.print()" class="w-full py-2 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-heading font-medium text-xs flex items-center justify-center gap-2 transition border border-navy-700">
+        <i class="fa-solid fa-print text-gold-400"></i>
+        <span>พิมพ์รายงานสรุป / บันทึก PDF</span>
+      </button>
+      <div class="flex items-center gap-2.5 text-xs text-slate-300 px-1 pt-1">
+        <div id="teacher-avatar-slot" class="w-10 h-10 rounded-full bg-navy-800 border-2 border-gold-500/70 overflow-hidden flex items-center justify-center text-gold-400 font-bold shrink-0 shadow-md">
+          <img
+            src="jaran-Profile_resize.jpg"
+            alt="นายจรัล จันทิพย์"
+            class="w-full h-full object-cover object-top"
+            onerror="this.parentElement.innerHTML='<span>จจ</span>'"
+          />
+        </div>
+        <div class="min-w-0">
+          <div class="font-heading font-semibold text-white truncate">นายจรัล จันทิพย์</div>
+          <div class="text-[11px] text-slate-400 truncate">ครูชำนาญการพิเศษ (คศ.3)</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div id="main-wrapper" class="lg:ml-72 min-h-screen flex flex-col">
+    <!-- Official Print Header (Visible only in @media print) -->
+    <div id="print-header" class="items-center justify-between border-b-2 border-navy-900 pb-4 mb-6 px-2">
+      <div class="flex items-center gap-4">
+        <div class="school-logo-slot w-12 h-14 flex items-center justify-center shrink-0">
+          <img src="pakhui292x396.jpg" alt="ตราโรงเรียนบ้านป่าขุย" class="school-logo-img w-full h-full object-contain" />
+        </div>
+        <div>
+          <div class="font-heading font-bold text-lg text-navy-900">รายงานผลการปฏิบัติงานและพัฒนางานตามข้อตกลงในการพัฒนางาน (วPA) ประจำปีงบประมาณ พ.ศ. 2570</div>
+          <div class="font-heading text-sm text-slate-700">นายจรัล จันทิพย์ • ตำแหน่ง ครู วิทยฐานะ ครูชำนาญการพิเศษ</div>
+          <div class="text-xs text-slate-500">โรงเรียนบ้านป่าขุย สังกัดสำนักงานเขตพื้นที่การศึกษาประถมศึกษาเชียงใหม่ เขต 1</div>
+        </div>
+      </div>
+      <div class="text-right text-xs text-slate-500 font-heading">
+        <div>รอบการประเมิน</div>
+        <div class="font-semibold text-navy-900">1 ต.ค. 2569 – 30 ก.ย. 2570</div>
+      </div>
+    </div>
+
+    <!-- Sticky Top Header -->
+    <header id="top-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg text-navy-900 hover:bg-slate-100" aria-label="เปิดเมนู">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <!-- Mobile Brand Logo & Title -->
+        <div class="flex lg:hidden items-center gap-2 pr-2 border-r border-slate-200 shrink-0 cursor-pointer" onclick="navigateTo('home')">
+          <div class="school-logo-slot w-8 h-9 flex items-center justify-center shrink-0">
+            <img src="pakhui292x396.jpg" alt="ตราโรงเรียนบ้านป่าขุย" class="school-logo-img w-full h-full object-contain" />
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="font-heading font-bold text-xs text-navy-900">โรงเรียนบ้านป่าขุย</div>
+            <div class="text-[10px] text-gold-600 font-semibold">วPA 2570</div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative flex-1 max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="ค้นหาตัวชี้วัด, ด้านที่ประเมิน, ประเด็นท้าทาย..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 transition"
+            autocomplete="off"
+          />
+          <!-- Search Results Dropdown -->
+          <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-slate-200 max-h-80 overflow-y-auto z-50 divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Cloud Sync Status & Mode Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Cloud Status Badge -->
+        <div id="sync-status" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-heading">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>กำลังเชื่อมต่อ...</span>
+        </div>
+
+        <!-- Evaluator / Teacher Mode Toggle -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 font-heading text-xs">
+          <button id="btn-mode-evaluator" onclick="setMode(false)" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5">
+            <i class="fa-solid fa-eye"></i>
+            <span class="hidden sm:inline">ผู้ประเมิน</span>
+          </button>
+          <button id="btn-mode-teacher" onclick="setMode(true)" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span class="hidden sm:inline">ครูผู้สอน</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Content -->
+    <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Official Academic Footer -->
+    <footer class="no-print border-t border-slate-200 bg-white py-6 px-6">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <div class="school-logo-slot w-10 h-12 flex items-center justify-center shrink-0">
+            <img
+              src="pakhui292x396.jpg"
+              alt="ตราโรงเรียนบ้านป่าขุย"
+              class="school-logo-img w-full h-full object-contain"
+            />
+          </div>
+          <div class="space-y-0.5">
+            <div class="font-heading font-bold text-sm text-navy-900">โรงเรียนบ้านป่าขุย • สำนักงานเขตพื้นที่การศึกษาประถมศึกษาเชียงใหม่ เขต 1</div>
+            <div class="text-xs text-slate-600">หมู่ที่ 3 ตำบลสันปูเลย อำเภอดอยสะเก็ด จังหวัดเชียงใหม่ 50220</div>
+            <div class="text-xs text-slate-500">
+              <i class="fa-solid fa-globe text-gold-600 mr-1"></i>
+              <a href="https://www.banpakhui.ac.th" target="_blank" rel="noopener noreferrer" class="font-heading font-semibold text-navy-800 hover:text-gold-600 transition">www.banpakhui.ac.th</a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center sm:text-right text-xs text-slate-500 font-heading space-y-0.5">
+          <div class="font-semibold text-gold-700">"ปญฺญา นรานํ รตนํ"</div>
+          <div>E-Portfolio วPA ปีงบประมาณ 2570</div>
+          <div>นายจรัล จันทิพย์ (ครูชำนาญการพิเศษ)</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+
+    <!-- 1. Add Evidence Modal -->
+    <div id="add-evidence-modal" class="hidden bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200 my-auto">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-heading font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-folder-plus text-gold-400"></i>
+            เพิ่มผลงาน / หลักฐานประกอบการประเมิน
+          </h3>
+          <p id="modal-target-label" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button onclick="closeAllModals()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-navy-800 transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="evidence-form" class="p-6 space-y-4">
+        <!-- Media Type Selector -->
+        <div>
+          <label class="block text-xs font-heading font-semibold text-navy-900 mb-2">ประเภทสื่อหลักฐาน <span class="text-red-500">*</span></label>
+          <div class="grid grid-cols-3 gap-2.5 font-heading">
+            <label class="cursor-pointer">
+              <input type="radio" name="mediaType" value="image" class="peer sr-only" checked onchange="toggleMediaInputs('image')">
+              <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-navy-800 peer-checked:bg-navy-50 text-center transition">
+                <i class="fa-solid fa-image text-xl text-emerald-600 mb-1 block"></i>
+                <span class="text-xs font-semibold text-navy-900">รูปภาพ</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="mediaType" value="pdf" class="peer sr-only" onchange="toggleMediaInputs('pdf')">
+              <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-navy-800 peer-checked:bg-navy-50 text-center transition">
+                <i class="fa-solid fa-file-pdf text-xl text-rose-600 mb-1 block"></i>
+                <span class="text-xs font-semibold text-navy-900">ไฟล์ PDF</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="mediaType" value="video" class="peer sr-only" onchange="toggleMediaInputs('video')">
+              <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-navy-800 peer-checked:bg-navy-50 text-center transition">
+                <i class="fa-solid fa-video text-xl text-blue-600 mb-1 block"></i>
+                <span class="text-xs font-semibold text-navy-900">คลิปวิดีโอ</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Title & Date -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">ชื่อผลงาน / เอกสารหลักฐาน <span class="text-red-500">*</span></label>
+            <input type="text" id="ev-title" required placeholder="เช่น แผนการจัดการเรียนรู้ วิทย์ ป.6 เรื่องวงจรไฟฟ้า" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">วันที่ดำเนินการ</label>
+            <input type="date" id="ev-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">คำอธิบายประกอบ</label>
+          <textarea id="ev-desc" rows="2" placeholder="ระบุรายละเอียดสั้นๆ หรือผลลัพธ์ที่เกิดขึ้นกับผู้เรียน..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800"></textarea>
+        </div>
+
+        <!-- Dynamic Media Source Input: IMAGE -->
+        <div id="input-group-image" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">อัปโหลดรูปภาพจากเครื่อง (ย่อขนาดอัตโนมัติ)</label>
+            <input type="file" id="ev-image-file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-heading file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer" />
+          </div>
+          <div id="image-preview-wrap" class="hidden">
+            <img id="image-preview" src="" alt="ตัวอย่างรูปภาพ" class="max-h-40 rounded-lg border border-slate-300 object-contain mx-auto" />
+          </div>
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] text-slate-400 font-heading">หรือวางลิงก์ URL รูปภาพ</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+          <input type="url" id="ev-image-url" placeholder="https://example.com/photo.jpg" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+        </div>
+
+        <!-- Dynamic Media Source Input: PDF -->
+        <div id="input-group-pdf" class="hidden space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <label class="block text-xs font-heading font-semibold text-navy-900">ลิงก์ไฟล์ PDF (Google Drive หรือลิงก์ PDF โดยตรง) <span class="text-red-500">*</span></label>
+          <input type="url" id="ev-pdf-url" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+          <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-navy-700 mr-1"></i>ระบบจะแปลงลิงก์ Google Drive เป็นโหมดอ่านเอกสารบนหน้าเว็บให้อัตโนมัติ (กรุณาตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์")</p>
+        </div>
+
+        <!-- Dynamic Media Source Input: VIDEO -->
+        <div id="input-group-video" class="hidden space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <label class="block text-xs font-heading font-semibold text-navy-900">ลิงก์คลิปวิดีโอ (YouTube หรือ Google Drive Video) <span class="text-red-500">*</span></label>
+          <input type="url" id="ev-video-url" placeholder="https://www.youtube.com/watch?v=... หรือลิงก์ Google Drive" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+          <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info text-navy-700 mr-1"></i>รองรับ YouTube, YouTube Shorts และ Google Drive Video เพื่อฝังเครื่องเล่นบนหน้าเว็บทันที</p>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeAllModals()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium text-slate-600 hover:bg-slate-100 transition">ยกเลิก</button>
+          <button type="submit" id="btn-save-evidence" class="px-5 py-2 rounded-xl text-sm font-heading font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up text-gold-400"></i>
+            <span>บันทึกหลักฐาน</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. Media Viewer Lightbox Modal -->
+    <div id="viewer-modal" class="hidden bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200 my-auto flex flex-col max-h-[92vh]">
+      <div class="bg-navy-900 text-white px-5 py-3.5 flex items-center justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <h3 id="viewer-title" class="font-heading font-bold text-base truncate"></h3>
+          <p id="viewer-meta" class="text-xs text-slate-300 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="viewer-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-xs font-heading text-gold-400 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span class="hidden sm:inline">เปิดแท็บใหม่</span>
+          </a>
+          <button onclick="closeAllModals()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-navy-800 transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div id="viewer-body" class="flex-1 bg-slate-900 flex items-center justify-center overflow-auto min-h-[300px] sm:min-h-[480px]">
+        <!-- Dynamic Image / PDF iframe / Video iframe -->
+      </div>
+      <div id="viewer-footer" class="p-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <p id="viewer-desc" class="text-sm text-slate-600 flex-1"></p>
+        <button id="viewer-delete-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-heading font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-trash-can"></i> ลบหลักฐานนี้
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Custom Delete Confirmation Modal -->
+    <div id="confirm-modal" class="hidden bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200 text-center my-auto">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="font-heading font-bold text-lg text-navy-900">ยืนยันการลบหลักฐาน?</h3>
+      <p id="confirm-text" class="text-sm text-slate-600 mt-1 mb-5">ข้อมูลหลักฐานนี้จะถูกลบออกจากระบบอย่างถาวร</p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeAllModals()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">ยกเลิก</button>
+        <button id="btn-confirm-delete" class="px-4 py-2 rounded-xl text-sm font-heading font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">ยืนยันลบ</button>
+      </div>
+    </div>
+
+    <!-- 4. Teacher Mode PIN Verification Modal -->
+    <div id="pin-modal" class="hidden bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200 my-auto">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-base">ยืนยันตัวตนครูผู้สอน</h3>
+            <p class="text-[11px] text-slate-300">กรุณากรอกรหัสผ่านเพื่อเข้าสู่โหมดจัดการผลงาน</p>
+          </div>
+        </div>
+        <button onclick="closeAllModals()" class="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-navy-800 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="pin-form" class="p-6 space-y-4">
+        <div>
+          <label for="pin-input" class="block text-xs font-heading font-semibold text-navy-900 mb-1.5">รหัสผ่าน (PIN)</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="pin-input"
+              required
+              autocomplete="off"
+              placeholder="กรอกรหัสผ่านครูผู้สอน"
+              class="w-full pl-4 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 tracking-widest"
+            />
+            <button type="button" onclick="togglePinVisibility('pin-input', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-800" aria-label="แสดง/ซ่อนรหัสผ่าน">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p id="pin-error" class="hidden text-xs text-rose-600 font-heading mt-1.5 flex items-center gap-1">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</span>
+          </p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAllModals()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading font-semibold text-white bg-navy-900 hover:bg-navy-800 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-unlock text-gold-400"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 5. Change Teacher PIN Modal -->
+    <div id="change-pin-modal" class="hidden bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200 my-auto">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-base">เปลี่ยนรหัสผ่านครูผู้สอน</h3>
+            <p class="text-[11px] text-slate-300">รหัสใหม่จะถูกบันทึกไปพร้อมไฟล์ data.json</p>
+          </div>
+        </div>
+        <button onclick="closeAllModals()" class="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-navy-800 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="change-pin-form" class="p-6 space-y-3.5">
+        <div>
+          <label for="old-pin-input" class="block text-xs font-heading font-semibold text-navy-900 mb-1">รหัสผ่านเดิม</label>
+          <input type="password" id="old-pin-input" required autocomplete="off" placeholder="กรอกรหัสผ่านเดิม" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+        </div>
+        <div>
+          <label for="new-pin-input" class="block text-xs font-heading font-semibold text-navy-900 mb-1">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+          <input type="password" id="new-pin-input" required minlength="4" autocomplete="off" placeholder="กำหนดรหัสผ่านใหม่" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+        </div>
+        <div>
+          <label for="confirm-pin-input" class="block text-xs font-heading font-semibold text-navy-900 mb-1">ยืนยันรหัสผ่านใหม่</label>
+          <input type="password" id="confirm-pin-input" required minlength="4" autocomplete="off" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+        </div>
+        <p id="change-pin-error" class="hidden text-xs text-rose-600 font-heading"></p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAllModals()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading font-semibold text-white bg-navy-900 hover:bg-navy-800 transition">บันทึกรหัสใหม่</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 6. Edit Academic Content Modal (Teacher Mode Only) -->
+    <div id="edit-content-modal" class="hidden bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 my-auto flex flex-col max-h-[90vh]">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div class="min-w-0">
+          <h3 class="font-heading font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-gold-400"></i>
+            <span>แก้ไขข้อความรายละเอียด</span>
+          </h3>
+          <p id="edit-content-subtitle" class="text-xs text-slate-300 mt-0.5 truncate"></p>
+        </div>
+        <button onclick="closeAllModals()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-navy-800 transition shrink-0">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form id="edit-content-form" class="p-6 space-y-4 overflow-y-auto flex-1">
+        <div id="edit-content-fields" class="space-y-4">
+          <!-- Populated dynamically for Indicator or Challenge -->
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="resetCurrentContentToDefault()" class="px-3.5 py-2 rounded-xl text-xs font-heading font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>คืนค่าเริ่มต้น PA 1/ส</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeAllModals()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium text-slate-600 hover:bg-slate-100 transition">ยกเลิก</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading font-semibold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk text-gold-400"></i>
+              <span>บันทึกข้อความ</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. COMPLETE PA 2570 ACADEMIC DATASET (นายจรัล จันทิพย์ โรงเรียนบ้านป่าขุย)
+    // =========================================================================
+    const PA_DATA = {
+      profile: {
+        name: "นายจรัล จันทิพย์",
+        position: "ตำแหน่ง ครู วิทยฐานะ ครูชำนาญการพิเศษ (คศ.3)",
+        school: "โรงเรียนบ้านป่าขุย",
+        motto: "ปญฺญา นรานํ รตนํ",
+        address: "หมู่ที่ 3 ต.สันปูเลย อ.ดอยสะเก็ด จ.เชียงใหม่ 50220",
+        website: "https://www.banpakhui.ac.th",
+        area: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาเชียงใหม่ เขต 1",
+        org: "สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน กระทรวงศึกษาธิการ",
+        period: "1 ตุลาคม พ.ศ. 2569 – 30 กันยายน พ.ศ. 2570",
+        fiscalYear: "2570",
+        expectedLevel: "ริเริ่ม พัฒนา (Originate & Improve)",
+        classroomType: "ห้องเรียนวิชาสามัญหรือวิชาพื้นฐาน (ชั้นประถมศึกษาปีที่ 6)"
+      },
+      workload: {
+        title: "ภาระงานตามเกณฑ์ที่ ก.ค.ศ. กำหนด",
+        subtitle: "ส่วนที่ 1 ข้อ 1 ภาระงานสอน งานส่งเสริมสนับสนุน งานพัฒนาคุณภาพ และงานนโยบาย",
+        sections: [
+          {
+            code: "1.1",
+            title: "ชั่วโมงสอนตามตารางสอน",
+            hours: "รวม 24 ชม./สัปดาห์",
+            icon: "fa-chalkboard-user",
+            items: [
+              { name: "รายวิชาภาษาไทย ชั้น ป.6", detail: "4 ชม./สัปดาห์" },
+              { name: "รายวิชาคณิตศาสตร์ ชั้น ป.6", detail: "4 ชม./สัปดาห์" },
+              { name: "รายวิชาวิทยาศาสตร์และเทคโนโลยี ชั้น ป.6", detail: "3 ชม./สัปดาห์" },
+              { name: "รายวิชาสังคมศึกษา ชั้น ป.6", detail: "2 ชม./สัปดาห์" },
+              { name: "รายวิชาประวัติศาสตร์ / ศิลปะ / สุขศึกษาฯ / การงานอาชีพ ป.6", detail: "วิชาละ 1 ชม./สัปดาห์" },
+              { name: "ภาษาไทยเพิ่มเติม / คณิตศาสตร์เพิ่มเติม / การป้องกันการทุจริต ป.6", detail: "วิชาละ 1 ชม./สัปดาห์" },
+              { name: "กิจกรรมพัฒนาผู้เรียน (แนะแนว / ลูกเสือ-เนตรนารี / ชุมนุมคอมพิวเตอร์)", detail: "ตามตารางสอน ป.6" }
+            ]
+          },
+          {
+            code: "1.2",
+            title: "งานส่งเสริมและสนับสนุนการจัดการเรียนรู้",
+            hours: "5 ชม./สัปดาห์",
+            icon: "fa-hand-holding-heart",
+            items: [
+              { name: "การจัดการสอน(ซ่อม)เสริม (Active Learning)", detail: "2 ชม./สัปดาห์" },
+              { name: "การส่งเสริมการใช้เทคโนโลยี (คอมพิวเตอร์)", detail: "1 ชม./สัปดาห์" },
+              { name: "การมีส่วนร่วมในชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)", detail: "2 ชม./สัปดาห์" }
+            ]
+          },
+          {
+            code: "1.3",
+            title: "งานพัฒนาคุณภาพการจัดการศึกษาของสถานศึกษา",
+            hours: "3 ชม./สัปดาห์",
+            icon: "fa-school-flag",
+            items: [
+              { name: "งานบริหารวิชาการ (ปฏิบัติหน้าที่หัวหน้าวิชาการโรงเรียน)", detail: "3 ชม./สัปดาห์" }
+            ]
+          },
+          {
+            code: "1.4",
+            title: "งานตอบสนองนโยบายและจุดเน้น",
+            hours: "1 ชม./สัปดาห์",
+            icon: "fa-award",
+            items: [
+              { name: "โครงการโรงเรียนคุณธรรม สพฐ. (ด้านจริยธรรม)", detail: "1 ชม./สัปดาห์" }
+            ]
+          }
+        ]
+      },
+      domains: [
+        {
+          id: "domain-1",
+          number: 1,
+          title: "ด้านที่ 1 ด้านการจัดการเรียนรู้",
+          shortTitle: "ด้านที่ 1 การจัดการเรียนรู้",
+          icon: "fa-book-open-reader",
+          indicators: [
+            {
+              id: "ind-1-1",
+              code: "1.1",
+              title: "สร้างและหรือพัฒนาหลักสูตร",
+              standard: "ริเริ่ม พัฒนารายวิชาและหน่วยการเรียนรู้ให้สอดคล้องกับมาตรฐานการเรียนรู้ ตัวชี้วัด บริบทของสถานศึกษา ผู้เรียน และท้องถิ่น เพื่อให้ผู้เรียนพัฒนาสมรรถนะเต็มตามศักยภาพ",
+              tasks: [
+                "วิเคราะห์มาตรฐานการเรียนรู้ ตัวชี้วัด และจัดทำโครงสร้างรายวิชาและหน่วยการเรียนรู้ กลุ่มสาระการเรียนรู้วิทยาศาสตร์ ชั้นประถมศึกษาปีที่ 6",
+                "วิเคราะห์สภาพและบริบทของสถานศึกษา ผู้เรียน และท้องถิ่น",
+                "วิเคราะห์สภาพปัญหาในการจัดการเรียนรู้กลุ่มสาระการเรียนรู้วิทยาศาสตร์ ชั้นประถมศึกษาปีที่ 6"
+              ],
+              outcomes: [
+                "รายงานข้อมูลสภาพและบริบทของสถานศึกษา ผู้เรียน ท้องถิ่น และสภาพปัญหาในการจัดการเรียนรู้กลุ่มสาระการเรียนรู้วิทยาศาสตร์ ชั้น ป.6",
+                "โครงสร้างรายวิชาและหน่วยการเรียนรู้ กลุ่มสาระการเรียนรู้วิทยาศาสตร์ ชั้น ป.6"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้พัฒนาสมรรถนะและการเรียนรู้เต็มตามศักยภาพตามหลักสูตรในรายวิชาที่สอนอย่างครอบคลุม ครบถ้วนทุกบทเรียน มีคุณลักษณะอันพึงประสงค์และสมรรถนะสำคัญตามหลักสูตรที่สถานศึกษากำหนด"
+            },
+            {
+              id: "ind-1-2",
+              code: "1.2",
+              title: "ออกแบบการจัดการเรียนรู้",
+              standard: "ริเริ่ม คิดค้น การออกแบบการจัดการเรียนรู้โดยเน้นผู้เรียนเป็นสำคัญ เพื่อให้ผู้เรียนมีความรู้ ทักษะ คุณลักษณะอันพึงประสงค์ สมรรถนะสำคัญ และค้นพบองค์ความรู้ด้วยตนเอง",
+              tasks: [
+                "ออกแบบการจัดการเรียนรู้อย่างหลากหลายและเน้นผู้เรียนเป็นสำคัญ เช่น การจัดการเรียนรู้เชิงรุก (Active Learning), การเรียนรู้โดยใช้ปัญหาเป็นหลัก (PBL) และการเรียนรู้แบบร่วมมือ (Collaborative Learning)",
+                "จัดทำแผนการจัดการเรียนรู้ กลุ่มสาระการเรียนรู้วิทยาศาสตร์ ชั้น ป.6 ที่เน้นกระบวนการคิดและสนับสนุนให้ใช้เทคโนโลยีในการค้นพบความรู้ด้วยตนเอง"
+              ],
+              outcomes: [
+                "มีแผนการจัดการเรียนรู้ กลุ่มสาระการเรียนรู้วิทยาศาสตร์ ชั้น ป.6 อย่างหลากหลายและเน้นผู้เรียนเป็นสำคัญ",
+                "ผู้เรียนมีความรู้ ทักษะ คุณลักษณะอันพึงประสงค์ และสมรรถนะสำคัญตามหลักสูตร",
+                "ผู้เรียนมีกระบวนการคิด ค้นพบองค์ความรู้ด้วยตนเอง และสร้างแรงบันดาลใจ"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 มีความรู้ (K) มีทักษะและกระบวนการ (P) มีคุณลักษณะอันพึงประสงค์ (A) มีสมรรถนะที่สำคัญตามหลักสูตร มีกระบวนการคิดและมีส่วนร่วมในกิจกรรม Active Learning และ Collaborative Learning"
+            },
+            {
+              id: "ind-1-3",
+              code: "1.3",
+              title: "จัดกิจกรรมการเรียนรู้",
+              standard: "ริเริ่ม คิดค้น และพัฒนานวัตกรรมการจัดกิจกรรมการเรียนรู้ที่สามารถแก้ไขปัญหาในการจัดการเรียนรู้ ทำให้ผู้เรียนพัฒนาเต็มตามศักยภาพและค้นพบองค์ความรู้ด้วยตนเอง",
+              tasks: [
+                "นำแผนการจัดการเรียนรู้ไปใช้ในการจัดกิจกรรมการเรียนรู้จริง",
+                "พัฒนานวัตกรรมเพื่อใช้ในการจัดการเรียนรู้ (ชุดกิจกรรมการเรียนรู้วิทยาศาสตร์ เรื่อง วงจรไฟฟ้าอย่างง่าย) และกิจกรรมการเรียนรู้แบบโครงงานเป็นฐาน (PBL)"
+              ],
+              outcomes: [
+                "ผู้เรียนมีความรู้และทักษะตามมาตรฐานการเรียนรู้",
+                "ผู้เรียนมีผลสัมฤทธิ์ทางการเรียนสูงขึ้น",
+                "มีนวัตกรรมเพื่อใช้ในการจัดการเรียนรู้"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการพัฒนากระบวนการคิด และค้นพบองค์ความรู้ด้วยตนเอง โดยวิธีการแก้ปัญหาอย่างมีแบบแผนที่หลากหลายจากการจัดกิจกรรมการเรียนรู้"
+            },
+            {
+              id: "ind-1-4",
+              code: "1.4",
+              title: "สร้างและหรือพัฒนาสื่อนวัตกรรม เทคโนโลยีและแหล่งเรียนรู้",
+              standard: "ริเริ่ม คิดค้น และพัฒนาสื่อนวัตกรรม เทคโนโลยี และแหล่งเรียนรู้ให้สอดคล้องกับกิจกรรมการเรียนรู้ แก้ไขปัญหาในการเรียน และทำให้ผู้เรียนสามารถสร้างนวัตกรรมได้",
+              tasks: [
+                "พัฒนาชุดกิจกรรมการเรียนรู้วิทยาศาสตร์ เรื่อง วงจรไฟฟ้าอย่างง่าย เพื่อพัฒนาผลสัมฤทธิ์ทางการเรียน และจัดกิจกรรมการเรียนรู้แบบโครงงานเป็นฐาน (PBL)",
+                "ใช้สื่อในการจัดการเรียนรู้ที่สอดคล้องกับกิจกรรมการเรียนรู้",
+                "ส่งเสริมให้ผู้เรียนสร้างนวัตกรรมของตนเองได้อย่างน้อย 1 ชิ้น"
+              ],
+              outcomes: [
+                "ครูมีสื่อนวัตกรรม เทคโนโลยี และแหล่งเรียนรู้ที่สอดคล้องกับกิจกรรมการเรียนรู้",
+                "ผู้เรียนสามารถสร้างนวัตกรรมของตนเองได้อย่างน้อย 1 ชิ้น"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับความรู้จากการใช้สื่อ นวัตกรรม เทคโนโลยี แหล่งเรียนรู้ที่หลากหลาย สามารถแก้ปัญหาในการเรียนรู้อย่างมีแบบแผนการคิด สอดคล้องกับการเรียนรู้และทันสมัย"
+            },
+            {
+              id: "ind-1-5",
+              code: "1.5",
+              title: "วัดและประเมินผลการเรียนรู้",
+              standard: "ริเริ่ม คิดค้น และพัฒนารูปแบบการวัดและประเมินผลการเรียนรู้ตามสภาพจริงด้วยวิธีการที่หลากหลาย เหมาะสม และนำผลการประเมินมาใช้แก้ไขปัญหาการจัดการเรียนรู้",
+              tasks: [
+                "ริเริ่ม คิดค้น และพัฒนารูปแบบการวัดและประเมินผลการเรียนรู้ตามสภาพจริง ด้วยวิธีการทดสอบ การสังเกต และการสัมภาษณ์ ให้สอดคล้องกับมาตรฐานการเรียนรู้",
+                "สร้างแบบทดสอบ แบบสังเกต และแบบสัมภาษณ์ ที่สอดคล้องกับมาตรฐานการเรียนรู้และตัวชี้วัด",
+                "นำผลการวัดและประเมินผลการเรียนรู้มาใช้แก้ไขปัญหาการจัดการเรียนรู้"
+              ],
+              outcomes: [
+                "มีรูปแบบการวัดและประเมินผลการเรียนรู้ที่หลากหลาย เหมาะสมสอดคล้องกับมาตรฐานการเรียนรู้และตัวชี้วัด",
+                "มีเครื่องมือในการวัดและประเมินผลที่หลากหลายสอดคล้องกับการจัดการเรียนรู้"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 สามารถพัฒนาการเรียนรู้อย่างต่อเนื่องจากการวัดและประเมินผลการเรียนรู้ด้วยวิธีการที่หลากหลาย"
+            },
+            {
+              id: "ind-1-6",
+              code: "1.6",
+              title: "ศึกษา วิเคราะห์ และสังเคราะห์ เพื่อแก้ไขปัญหาหรือพัฒนาการเรียนรู้",
+              standard: "ริเริ่ม คิดค้น วิเคราะห์ และสังเคราะห์ เพื่อแก้ไขปัญหาหรือพัฒนาการเรียนรู้ที่ส่งผลต่อคุณภาพผู้เรียน และนำผลมาใช้พัฒนาคุณภาพการจัดการเรียนรู้ให้สูงขึ้น",
+              tasks: [
+                "วิเคราะห์และสังเคราะห์ปัญหาหรือพัฒนาการเรียนรู้ที่ส่งผลต่อคุณภาพผู้เรียน",
+                "วิเคราะห์ข้อมูลนักเรียนเป็นรายบุคคล",
+                "จัดทำวิจัยในชั้นเรียนเพื่อแก้ไขปัญหาการเรียนรู้และพัฒนาคุณภาพของผู้เรียน"
+              ],
+              outcomes: [
+                "รายงานผลการวิเคราะห์และสังเคราะห์ปัญหาหรือพัฒนาการเรียนรู้",
+                "รายงานข้อมูลนักเรียนเป็นรายบุคคล",
+                "รายงานการวิจัยในชั้นเรียน"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการแก้ไขปัญหาเพื่อพัฒนาการเรียนรู้ที่ส่งผลต่อคุณภาพผู้เรียน ทำให้มีผลการพัฒนาสูงขึ้น"
+            },
+            {
+              id: "ind-1-7",
+              code: "1.7",
+              title: "จัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน",
+              standard: "ริเริ่ม คิดค้น และพัฒนาการจัดบรรยากาศที่เหมาะสม สอดคล้องกับความแตกต่างผู้เรียนเป็นรายบุคคล สร้างแรงบันดาลใจ ส่งเสริมทักษะกระบวนการคิด ทักษะชีวิต นวัตกรรม และเทคโนโลยี",
+              tasks: [
+                "จัดบรรยากาศห้องเรียนให้น่าเรียนรู้ เหมาะสมกับวัย โดยมีแหล่งเรียนรู้ที่หลากหลาย สอดคล้องกับความแตกต่างของผู้เรียนเป็นรายบุคคล",
+                "ส่งเสริมและพัฒนาผู้เรียนให้เกิดกระบวนการคิด ทักษะชีวิต ทักษะการทำงาน ทักษะการเรียนรู้และนวัตกรรม ทักษะด้านสารสนเทศ สื่อ และเทคโนโลยี"
+              ],
+              outcomes: [
+                "ห้องเรียนมีแหล่งเรียนรู้ที่หลากหลาย นำไปสู่การพัฒนาผู้เรียน",
+                "ผู้เรียนมีทักษะกระบวนการคิด ทักษะชีวิต ทักษะการทำงาน ทักษะการเรียนรู้และนวัตกรรม และทักษะด้านสารสนเทศ สื่อ และเทคโนโลยี"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้เรียนรู้ในสภาพบรรยากาศการเรียนรู้ที่เอื้อต่อทักษะกระบวนการคิด ทักษะชีวิต ทักษะการทำงาน ทักษะการเรียนรู้และนวัตกรรม และทักษะด้านสารสนเทศ สื่อ และเทคโนโลยี"
+            },
+            {
+              id: "ind-1-8",
+              code: "1.8",
+              title: "อบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน",
+              standard: "อบรมบ่มนิสัยให้ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมความเป็นไทยที่ดีงาม โดยริเริ่ม คิดค้น และพัฒนารูปแบบการดำเนินการที่มีประสิทธิภาพ",
+              tasks: [
+                "จัดกิจกรรมเคารพครูอาจารย์ก่อนเข้าชั้นเรียนในคาบแรกด้วยการไหว้ที่ถูกต้อง ตลอดจนอบรมคุณธรรม จริยธรรม โดยสอดแทรกในกระบวนการจัดการเรียนการสอน",
+                "อบรมบ่มนิสัยให้ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมความเป็นไทยที่ดีงาม"
+              ],
+              outcomes: [
+                "ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมความเป็นไทยที่ดีงาม"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 มีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมความเป็นไทยที่ดีงาม เน้นให้นักเรียนมีความรับผิดชอบและรู้จักหน้าที่ของตนเอง โดยคำนึงถึงความแตกต่างเป็นรายบุคคล"
+            }
+          ]
+        },
+        {
+          id: "domain-2",
+          number: 2,
+          title: "ด้านที่ 2 ด้านการส่งเสริมและสนับสนุนการจัดการเรียนรู้",
+          shortTitle: "ด้านที่ 2 ส่งเสริมและสนับสนุนฯ",
+          icon: "fa-hands-holding-circle",
+          indicators: [
+            {
+              id: "ind-2-1",
+              code: "2.1",
+              title: "จัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา",
+              standard: "ริเริ่ม คิดค้น และพัฒนารูปแบบการจัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชาให้เป็นปัจจุบัน เพื่อใช้ส่งเสริมสนับสนุนการเรียนรู้ แก้ไขปัญหา และพัฒนาคุณภาพผู้เรียน",
+              tasks: [
+                "จัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชาให้มีข้อมูลเป็นปัจจุบัน",
+                "นำข้อมูลสารสนเทศของผู้เรียนมาใช้เป็นฐานในการส่งเสริมสนับสนุนการเรียนรู้ แก้ไขปัญหาและพัฒนาคุณภาพผู้เรียน"
+              ],
+              outcomes: [
+                "มีข้อมูลสารสนเทศของผู้เรียนที่รับผิดชอบและรายวิชาที่เป็นปัจจุบัน",
+                "ใช้ข้อมูลสารสนเทศของผู้เรียนเป็นฐานในการส่งเสริมสนับสนุนการเรียนรู้ แก้ไขปัญหาและพัฒนาคุณภาพผู้เรียน"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการดูแลช่วยเหลือตามข้อมูลสารสนเทศของผู้เรียนที่เป็นครูประจำชั้นและรายวิชาโดยมีข้อมูลเป็นปัจจุบัน เพื่อพัฒนาคุณภาพผู้เรียนได้อย่างรวดเร็ว"
+            },
+            {
+              id: "ind-2-2",
+              code: "2.2",
+              title: "ดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน",
+              standard: "ใช้ข้อมูลสารสนเทศเกี่ยวกับผู้เรียนรายบุคคล ประสานความร่วมมือกับผู้มีส่วนเกี่ยวข้อง และริเริ่มโครงการหรือจัดกิจกรรมเชิงสร้างสรรค์ด้วยวิธีการที่หลากหลายในการดูแลช่วยเหลือผู้เรียน",
+              tasks: [
+                "จัดระบบดูแลและช่วยเหลือนักเรียนให้เป็นปัจจุบันโดยใช้รูปแบบ 5 ขั้นตอน (1. การรู้จักผู้เรียนเป็นรายบุคคล 2. การคัดกรองนักเรียน 3. การป้องกันและแก้ไขปัญหา 4. การพัฒนาและส่งเสริมนักเรียน 5. การส่งต่อผู้เรียน)",
+                "ประสานความร่วมมือกับผู้มีส่วนเกี่ยวข้องเพื่อพัฒนาและแก้ไขปัญหาผู้เรียน",
+                "ริเริ่มโครงการหรือจัดกิจกรรมเชิงสร้างสรรค์ด้วยวิธีการที่หลากหลายในการดูแลช่วยเหลือผู้เรียน"
+              ],
+              outcomes: [
+                "มีระบบดูแลและช่วยเหลือนักเรียนที่เป็นปัจจุบัน",
+                "รายงานผลการจัดกิจกรรมเชิงสร้างสรรค์ในการดูแลช่วยเหลือผู้เรียน"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการสนับสนุนช่วยเหลือดูแลจากการใช้ข้อมูลสารสนเทศเกี่ยวกับผู้เรียนรายบุคคล และประสานความร่วมมือจัดกิจกรรมเชิงสร้างสรรค์ด้วยวิธีการที่หลากหลาย"
+            },
+            {
+              id: "ind-2-3",
+              code: "2.3",
+              title: "การปฏิบัติงานวิชาการและงานอื่น ๆ ของสถานศึกษา",
+              standard: "ร่วมปฏิบัติงานทางวิชาการและงานอื่น ๆ ของสถานศึกษาเพื่อยกระดับคุณภาพการจัดการศึกษา โดยพัฒนารูปแบบหรือแนวทางการดำเนินงานให้มีประสิทธิภาพสูงขึ้น",
+              tasks: [
+                "งานวิชาการ: ปฏิบัติหน้าที่หัวหน้าวิชาการของโรงเรียน จัดทำปฏิทินวิชาการ จัดทำตารางสอนของคณะครู จัดหา/ส่งเสริมแผนการจัดการเรียนรู้รูปแบบ DLTV และรายงานข้อมูลตามที่ได้รับมอบหมาย",
+                "งานอื่น ๆ: จัดทำทะเบียนคุมงบประมาณ (งานแผนงาน), จัดหา/ซ่อมแซมเครื่องคอมพิวเตอร์ให้คณะครูและบุคลากร (งานสื่อเทคโนโลยี), จัดทำข้อมูลสารสนเทศ DMC ให้เป็นปัจจุบัน (งานสารสนเทศ)"
+              ],
+              outcomes: [
+                "รายงานผลการปฏิบัติงานของสถานศึกษา (SAR) และเอกสารการบริหารงานวิชาการที่เป็นระบบ"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการส่งเสริมจากครูที่สนับสนุนงานวิชาการและสภาพแวดล้อมที่พร้อมเอื้อต่อการจัดการเรียนการสอน เพื่อยกระดับคุณภาพการศึกษาของสถานศึกษา"
+            },
+            {
+              id: "ind-2-4",
+              code: "2.4",
+              title: "ประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่ายและหรือสถานประกอบการ",
+              standard: "ประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย และหรือสถานประกอบการ เพื่อร่วมกันแก้ไขปัญหาและพัฒนาผู้เรียน และเป็นแบบอย่างที่ดี",
+              tasks: [
+                "จัดทำกลุ่มไลน์ผู้ปกครองเพื่อประสานความร่วมมือในการจัดการเรียนการสอนและดูแลช่วยเหลือนักเรียน",
+                "จัดทำเอกสารเผยแพร่กิจกรรมของห้องเรียน",
+                "ประสานความร่วมมือกับภาคีเครือข่ายต่าง ๆ ในการจัดการเรียนการสอน"
+              ],
+              outcomes: [
+                "รายงานการจัดการเรียนการสอนและการประสานความร่วมมือ",
+                "รายงานความพึงพอใจของผู้ปกครอง"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการสนับสนุนช่วยเหลือดูแลทั้งด้านวิชาการ คุณลักษณะอันพึงประสงค์ รวมทั้งสมรรถนะสำคัญของผู้เรียนจากโรงเรียนและผู้ปกครอง"
+            }
+          ]
+        },
+        {
+          id: "domain-3",
+          number: 3,
+          title: "ด้านที่ 3 ด้านการพัฒนาตนเองและวิชาชีพ",
+          shortTitle: "ด้านที่ 3 พัฒนาตนเองและวิชาชีพ",
+          icon: "fa-user-graduate",
+          indicators: [
+            {
+              id: "ind-3-1",
+              code: "3.1",
+              title: "การพัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง",
+              standard: "พัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง เพื่อให้มีความรู้ ความสามารถ ทักษะด้านภาษาไทย ภาษาอังกฤษ เทคโนโลยีดิจิทัล สมรรถนะวิชาชีพครู และความรอบรู้ในเนื้อหาวิชา",
+              tasks: [
+                "จัดทำ ID Plan ในการพัฒนาตนเองให้มีความรู้ความสามารถและทักษะ (ทักษะการคิดทางคณิตศาสตร์, ภาษาไทยและภาษาอังกฤษเพื่อการสื่อสาร, เทคโนโลยีดิจิทัลเพื่อการศึกษา, สมรรถนะวิชาชีพครู, เนื้อหาวิชาและวิธีการสอน)",
+                "เข้าร่วมการประชุม/อบรม/สัมมนา ในส่วนที่เกี่ยวข้องกับภาระหน้าที่และความรับผิดชอบตาม ID Plan",
+                "รายงานผลการพัฒนาตนเองและเผยแพร่บนแฟ้มสะสมงานออนไลน์ (E-Portfolio)"
+              ],
+              outcomes: [
+                "มี ID Plan ในการพัฒนาตนเองเพื่อนำไปพัฒนาการจัดการเรียนการสอนให้แก่ผู้เรียน",
+                "มีความรู้ความสามารถที่จะนำมาพัฒนางานตามภาระหน้าที่ที่รับผิดชอบ"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการพัฒนาด้วยวิธีการใหม่ ๆ อย่างต่อเนื่อง จากการที่ครูได้รับการพัฒนาตนเองและแสวงหาการพัฒนาตนเอง"
+            },
+            {
+              id: "ind-3-2",
+              code: "3.2",
+              title: "การมีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพเพื่อพัฒนาการจัดการเรียนรู้",
+              standard: "มีส่วนร่วมและเป็นผู้นำในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพเพื่อแก้ไขปัญหาและสร้างนวัตกรรมเพื่อพัฒนาการจัดการเรียนรู้และเป็นแบบอย่างที่ดี",
+              tasks: [
+                "เป็นสมาชิกชุมชนการเรียนรู้ทางวิชาชีพ (PLC) ทั้งในระดับชั้นเรียน ระดับช่วงชั้น และระดับโรงเรียน",
+                "มีส่วนร่วมและเป็นผู้นำในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ (PLC) เพื่อแก้ไขปัญหาและสร้างนวัตกรรมเพื่อพัฒนาการจัดการเรียนรู้"
+              ],
+              outcomes: [
+                "บันทึกการมีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ (PLC) เพื่อแก้ไขปัญหาและพัฒนาการเรียนรู้ของผู้เรียน"
+              ],
+              indicatorText: "ผู้เรียนไม่ต่ำกว่าร้อยละ 80 ได้รับการแก้ไขปัญหาหรือพัฒนาในด้านการเรียนรู้ คุณลักษณะอันพึงประสงค์ และสมรรถนะสำคัญจากการแลกเปลี่ยนเรียนรู้ทางวิชาชีพของครู"
+            },
+            {
+              id: "ind-3-3",
+              code: "3.3",
+              title: "การนำความรู้ความสามารถ ทักษะที่ได้จากการพัฒนาตนเองและวิชาชีพมาใช้ในการพัฒนาการจัดการเรียนรู้",
+              standard: "นำความรู้ ความสามารถ ทักษะที่ได้จากการพัฒนาตนเองและวิชาชีพมาใช้ในการพัฒนาการจัดการเรียนรู้ การพัฒนาคุณภาพผู้เรียน และการพัฒนานวัตกรรมการจัดการเรียนรู้",
+              tasks: [
+                "วิเคราะห์และสรุปองค์ความรู้เพื่อนำมาใช้ในการพัฒนาการจัดการเรียนรู้",
+                "พัฒนานวัตกรรมในการจัดการเรียนรู้เพื่อพัฒนาคุณภาพของผู้เรียน",
+                "เผยแพร่นวัตกรรมแก่ผู้ร่วมวิชาชีพ ในการประชุมสามัญประจำเดือน / ชั่วโมง PLC"
+              ],
+              outcomes: [
+                "รายงานการวิเคราะห์และสรุปองค์ความรู้เพื่อนำมาใช้ในการพัฒนาการจัดการเรียนรู้",
+                "มีนวัตกรรมในการจัดการเรียนรู้เพื่อพัฒนาคุณภาพของผู้เรียน"
+              ],
+              indicatorText: "ผู้เรียนชั้น ป.6 ไม่ต่ำกว่าร้อยละ 80 ได้รับการจัดการเรียนรู้รูปแบบใหม่ ๆ ตามหน่วยการเรียนรู้ ทำให้มีความกระตือรือร้นในการเรียน ส่งผลให้เกิดประสิทธิภาพในการเรียนรู้"
+            }
+          ]
+        }
+      ],
+      challenges: [
+        {
+          id: "challenge-1",
+          number: 1,
+          shortTitle: "ประเด็นท้าทายที่ 1: วงจรไฟฟ้าอย่างง่าย (PBL)",
+          title: "การพัฒนาชุดกิจกรรมการเรียนรู้วิทยาศาสตร์ โดยใช้ปัญหาเป็นฐาน เรื่อง วงจรไฟฟ้าอย่างง่าย สำหรับนักเรียนชั้นประถมศึกษาปีที่ 6 โรงเรียนบ้านป่าขุย",
+          problem: "จากรายงานผลการทดสอบทางการศึกษาระดับชาติขั้นพื้นฐาน (O-NET) รายวิชาวิทยาศาสตร์ ชั้นประถมศึกษาปีที่ 6 โรงเรียนบ้านป่าขุย ปีการศึกษา 2568 พบว่า สาระพลังงานและคลื่น ในตัวชี้วัดเรื่อง 'การต่อวงจรไฟฟ้าอย่างง่าย' ยังอยู่ในเกณฑ์คุณภาพระดับปรับปรุง เนื่องจากคะแนนเฉลี่ยต่ำกว่ามาตรฐาน สาเหตุสำคัญเกิดจากนักเรียนยังขาดทักษะกระบวนการทดลอง ความสามารถในการคิดแก้ปัญหาเชิงตรรกะ และขาดสื่อการเรียนรู้เชิงรุก (Active Learning) จึงได้พัฒนาชุดกิจกรรมการเรียนรู้โดยใช้ปัญหาเป็นฐาน (Problem-Based Learning: PBL) เพื่อยกระดับผลสัมฤทธิ์ทางการเรียน",
+          methods: [
+            "สร้างและหาประสิทธิภาพชุดกิจกรรมการเรียนรู้วิทยาศาสตร์ โดยใช้ปัญหาเป็นฐาน เรื่อง วงจรไฟฟ้าอย่างง่าย ชั้น ป.6 ตามเกณฑ์ 80/80 (ศึกษาผล O-NET ปี 2568, ศึกษาเอกสารงานวิจัย PBL, ศึกษาหลักสูตรแกนกลางฯ สาระที่ 2 มาตรฐาน ว 2.1 และ ว 2.2, ออกแบบชุดกิจกรรม และเสนอผู้เชี่ยวชาญประเมินความเหมาะสม)",
+            "เปรียบเทียบความสามารถในการแก้ปัญหาของนักเรียนชั้น ป.6 ระหว่างก่อนเรียนและหลังเรียน โดยสร้างแบบวัดความสามารถในการแก้ปัญหา แบบปรนัย 4 ตัวเลือก จำนวน 25 ข้อ เสนอผู้เชี่ยวชาญหาค่าความสอดคล้อง (IOC) และนำไปใช้จัดเก็บข้อมูล"
+          ],
+          quantitative: [
+            "ชุดกิจกรรมการเรียนรู้วิทยาศาสตร์ โดยใช้ปัญหาเป็นฐาน เรื่อง วงจรไฟฟ้าอย่างง่าย ชั้น ป.6 มีประสิทธิภาพตามเกณฑ์ 80/80",
+            "นักเรียนชั้น ป.6 โรงเรียนบ้านป่าขุย ที่เรียนด้วยชุดกิจกรรมการเรียนรู้ฯ มีคะแนนเฉลี่ยความสามารถในการแก้ปัญหาหลังเรียนสูงกว่าก่อนเรียน",
+            "นักเรียนชั้น ป.6 ไม่น้อยกว่าร้อยละ 80 มีผลสัมฤทธิ์ทางการเรียนและความสามารถในการแก้ปัญหาผ่านเกณฑ์ที่สถานศึกษากำหนด"
+          ],
+          qualitative: "นักเรียนชั้นประถมศึกษาปีที่ 6 ได้รับการส่งเสริมความสามารถในการแก้ปัญหาทางวิทยาศาสตร์ และสามารถนำความรู้เรื่องวงจรไฟฟ้าไปประยุกต์ใช้ในชีวิตประจำวันได้อย่างถูกต้อง"
+        },
+        {
+          id: "challenge-2",
+          number: 2,
+          shortTitle: "ประเด็นท้าทายที่ 2: App Lab บน Code.org (PBL)",
+          title: "การพัฒนาทักษะการคิดเชิงคำนวณและการแก้ปัญหา โดยใช้กิจกรรมการเรียนรู้แบบโครงงานเป็นฐาน (PBL) ร่วมกับแพลตฟอร์ม App Lab บน Code.org วิชาวิทยาศาสตร์และเทคโนโลยี (วิทยาการคำนวณ) สำหรับนักเรียนชั้นประถมศึกษาปีที่ 6 โรงเรียนบ้านป่าขุย",
+          problem: "จากรายงานผลการทดสอบ O-NET ชั้นประถมศึกษาปีที่ 6 โรงเรียนบ้านป่าขุย พบว่า ผลสัมฤทธิ์ในสาระวิทยาการคำนวณยังอยู่ในเกณฑ์ระดับปรับปรุง นักเรียนส่วนใหญ่ยังขาดทักษะการคิดแยกย่อยปัญหา (Decomposition) การหารูปแบบ (Pattern Recognition) และการออกแบบอัลกอริทึม ประกอบกับขาดแพลตฟอร์มดิจิทัลเชิงรุกที่เปิดโอกาสให้สร้างสรรค์นวัตกรรมด้วยตนเอง จึงนำแพลตฟอร์ม App Lab บน Code.org (Block-based Coding ภาษาไทย) มาบูรณาการกับการเรียนรู้แบบโครงงานเป็นฐาน (Project-Based Learning: PBL)",
+          methods: [
+            "ศึกษาสภาพปัญหาและออกแบบหลักสูตร: วิเคราะห์หลักสูตรวิทยาการคำนวณ ชั้น ป.6 และผล O-NET ปี 2568 เพื่อออกแบบหน่วยการเรียนรู้เรื่องการสร้างสรรค์แอปพลิเคชันแก้ปัญหาด้วย App Lab บน Code.org",
+            "พัฒนาสื่อและนวัตกรรม: พัฒนาชุดคู่มือ/ใบงานโครงงานมินิโปรแกรมเมอร์ (Mini-Project Guide) บน App Lab ที่เชื่อมโยงกับบริบทโรงเรียนบ้านป่าขุย (เช่น แอปพลิเคชันแยกขยะ, แอปคำนวณพลังงาน) และตรวจสอบความเที่ยงตรงโดยผู้เชี่ยวชาญ",
+            "จัดกิจกรรมการเรียนรู้ (Active Learning): ฝึกทักษะบล็อกคำสั่งพื้นฐานและลงมือทำโครงงาน (PBL) สร้างแอปพลิเคชันจำลองตั้งแต่การวิเคราะห์ปัญหา ออกแบบหน้าจอ (UI) จนถึงการทดสอบและแก้ไขข้อผิดพลาด (Debugging)",
+            "วัดผลและสะท้อนผลการเรียนรู้: ประเมินความสามารถในการคิดเชิงคำนวณก่อน-หลังเรียน พร้อมจัดกิจกรรม Show & Share ให้นักเรียนนำเสนอผลงานแอปพลิเคชันของตนเอง"
+          ],
+          quantitative: [
+            "นักเรียนชั้น ป.6 โรงเรียนบ้านป่าขุย ไม่น้อยกว่าร้อยละ 80 มีคะแนนความสามารถในการคิดเชิงคำนวณหลังเรียนสูงกว่าก่อนเรียน",
+            "นักเรียนชั้น ป.6 ทุกคน มีผลงานแอปพลิเคชันจำลอง (Mini-Project) ผ่านแพลตฟอร์ม App Lab คนละหรือกลุ่มละอย่างน้อย 1 ชิ้นงาน"
+          ],
+          qualitative: "นักเรียนได้รับการพัฒนาทักษะการคิดเชิงคำนวณ สามารถคิดวิเคราะห์ แก้ปัญหาได้อย่างเป็นระบบ มีเหตุผล มีความคิดสร้างสรรค์ และสามารถประยุกต์ใช้เทคโนโลยีดิจิทัลในการสร้างสรรค์นวัตกรรมได้อย่างเหมาะสมและมีจริยธรรม"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & FIREBASE SETUP
+    // =========================================================================
+    // Lightweight salted hash for Teacher Mode PIN verification (works offline & online)
+    function hashPin(pin) {
+      const str = 'bpk-pa2570-salt::' + String(pin).trim();
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    const DEFAULT_PIN_HASH = hashPin('2570');
+
+    const state = {
+      activeRoute: 'home',
+      isTeacherMode: false, // Default to Evaluator Mode (view-only) for public visitors & evaluators
+      teacherPinHash: DEFAULT_PIN_HASH,
+      activeFilter: 'all', // 'all' | 'image' | 'pdf' | 'video'
+      evidences: [],
+      customContent: {}, // Stores teacher-edited indicator & challenge texts
+      schoolLogoUrl: 'pakhui292x396.jpg',
+      teacherAvatarUrl: 'jaran-Profile_resize.jpg',
+      pendingImageDataUrl: null,
+      pendingDeleteId: null,
+      editingTargetId: null,
+      editingTargetType: null, // 'indicator' | 'challenge'
+      db: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'pa2570-jaran-banpakhui',
+      isCloudConnected: false
+    };
+
+    const LOCAL_STORAGE_KEY = 'pa2570_jaran_evidences_v1';
+    const LOCAL_LOGO_KEY = 'pa2570_jaran_logo_v1';
+    const LOCAL_AVATAR_KEY = 'pa2570_jaran_avatar_v1';
+    const LOCAL_PIN_KEY = 'pa2570_jaran_pin_hash_v1';
+    const LOCAL_CONTENT_KEY = 'pa2570_jaran_content_v1';
+    const SCHOOL_LOGO_FALLBACK_SVG = `
+      <svg viewBox="0 0 180 220" class="w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]" xmlns="http://www.w3.org/2000/svg" aria-label="ตราโรงเรียนบ้านป่าขุย">
+        <defs>
+          <linearGradient id="bpkRay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDE047"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+          <linearGradient id="bpkFlame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="55%" stop-color="#F97316"/>
+            <stop offset="100%" stop-color="#DC2626"/>
+          </linearGradient>
+        </defs>
+        <!-- Golden Rays -->
+        <g fill="url(#bpkRay)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round">
+          <polygon points="90,8 96,42 84,42"/>
+          <polygon points="62,15 79,48 69,53"/>
+          <polygon points="118,15 111,53 101,48"/>
+          <polygon points="37,33 68,58 60,67"/>
+          <polygon points="143,33 120,67 112,58"/>
+          <polygon points="18,62 63,74 58,85"/>
+          <polygon points="162,62 122,85 117,74"/>
+          <polygon points="10,96 66,90 64,102"/>
+          <polygon points="170,96 116,102 114,90"/>
+        </g>
+        <!-- Flame & Candle -->
+        <path d="M90,34 C99,48 100,60 90,66 C80,60 81,48 90,34 Z" fill="url(#bpkFlame)"/>
+        <rect x="82" y="66" width="16" height="48" rx="3" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/>
+        <!-- Two Stars -->
+        <polygon points="28,108 31,115 39,115 33,120 35,127 28,123 21,127 23,120 17,115 25,115" fill="#FACC15" stroke="#B45309" stroke-width="1"/>
+        <polygon points="152,108 155,115 163,115 157,120 159,127 152,123 145,127 147,120 141,115 149,115" fill="#FACC15" stroke="#B45309" stroke-width="1"/>
+        <!-- Book -->
+        <polygon points="90,104 134,126 98,154 54,132" fill="#F59E0B" stroke="#92400E" stroke-width="1.6"/>
+        <polygon points="54,132 98,154 98,162 54,140" fill="#FFFFFF" stroke="#92400E" stroke-width="1.3"/>
+        <polygon points="98,154 134,126 134,134 98,162" fill="#FDE68A" stroke="#92400E" stroke-width="1.3"/>
+        <!-- Cradling Hands -->
+        <path d="M24,132 C34,162 56,174 84,182 C70,170 60,156 44,144 C36,138 30,134 24,132 Z" fill="#FFFFFF" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M156,132 C146,162 124,174 96,182 C110,170 120,156 136,144 C144,138 150,134 156,132 Z" fill="#FFFFFF" stroke="#78350F" stroke-width="1.8"/>
+        <!-- Ribbon -->
+        <path d="M14,178 Q90,222 166,178 L160,196 Q90,236 20,196 Z" fill="#FEF08A" stroke="#EA580C" stroke-width="2"/>
+        <text x="90" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#7C2D12" font-family="Prompt, sans-serif">โรงเรียนบ้านป่าขุย</text>
+      </svg>
+    `;
+
+    // Edge flood-fill to remove outer white background from JPEG logos while preserving white interior (hands/candle)
+    function removeOuterWhiteBackground(img, maxWidth = 420) {
+      const canvas = document.createElement('canvas');
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (!w || !h) return null;
+      if (w > maxWidth) {
+        h = Math.round((h * maxWidth) / w);
+        w = maxWidth;
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const visited = new Uint8Array(w * h);
+
+      const isOuterWhite = (idx) => {
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+        if (a < 20) return true;
+        return r >= 222 && g >= 222 && b >= 222 && (Math.max(r, g, b) - Math.min(r, g, b) <= 26);
+      };
+
+      const queue = new Int32Array(w * h);
+      let head = 0, tail = 0;
+
+      const enqueue = (x, y) => {
+        const pos = y * w + x;
+        if (visited[pos]) return;
+        if (isOuterWhite(pos * 4)) {
+          visited[pos] = 1;
+          queue[tail++] = pos;
+        }
+      };
+
+      const drainQueue = () => {
+        while (head < tail) {
+          const pos = queue[head++];
+          data[pos * 4 + 3] = 0;
+          const x = pos % w;
+          const y = (pos - x) / w;
+          if (x > 0) enqueue(x - 1, y);
+          if (x < w - 1) enqueue(x + 1, y);
+          if (y > 0) enqueue(x, y - 1);
+          if (y < h - 1) enqueue(x, y + 1);
+        }
+      };
+
+      // Pass 1: Flood-fill from all outer edges
+      for (let x = 0; x < w; x++) { enqueue(x, 0); enqueue(x, h - 1); }
+      for (let y = 0; y < h; y++) { enqueue(0, y); enqueue(w - 1, y); }
+      drainQueue();
+
+      // Pass 2: Detect & clear enclosed white background pockets symmetric to the opposite side
+      // (e.g., the enclosed white gap beneath the right hand above the ribbon)
+      const pad = Math.max(3, Math.round(w * 0.015));
+      const yStart = Math.floor(h * 0.68);
+      const yEnd = Math.floor(h * 0.92);
+      const xStart = Math.floor(w * 0.12);
+      const xEnd = Math.floor(w * 0.88);
+      const isMirrorTransparent = (mx, my) => {
+        if (mx - pad < 0 || mx + pad >= w || my - pad < 0 || my + pad >= h) return false;
+        return (
+          visited[my * w + mx] === 1 &&
+          visited[my * w + (mx - pad)] === 1 &&
+          visited[my * w + (mx + pad)] === 1 &&
+          visited[(my - pad) * w + mx] === 1 &&
+          visited[(my + pad) * w + mx] === 1
+        );
+      };
+
+      for (let y = yStart; y < yEnd; y++) {
+        for (let x = xStart; x < xEnd; x++) {
+          const pos = y * w + x;
+          if (visited[pos]) continue;
+          if (isOuterWhite(pos * 4) && isMirrorTransparent(w - 1 - x, y)) {
+            enqueue(x, y);
+          }
+        }
+      }
+      drainQueue();
+
+      // Soften 1px anti-aliased fringe
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const pos = y * w + x;
+          if (visited[pos]) continue;
+          if (visited[pos - 1] || visited[pos + 1] || visited[pos - w] || visited[pos + w]) {
+            const pIdx = pos * 4;
+            if (data[pIdx] > 205 && data[pIdx + 1] > 205 && data[pIdx + 2] > 205) {
+              data[pIdx + 3] = Math.round(data[pIdx + 3] * 0.35);
+            }
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL('image/png');
+    }
+
+    function renderLogoInSlots() {
+      document.querySelectorAll('.school-logo-slot').forEach(slot => {
+        if (state.schoolLogoUrl === '__svg_fallback__') {
+          slot.innerHTML = SCHOOL_LOGO_FALLBACK_SVG;
+        } else {
+          slot.innerHTML = `<img src="${escapeHtml(state.schoolLogoUrl)}" alt="ตราโรงเรียนบ้านป่าขุย" class="school-logo-img w-full h-full object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]" />`;
+        }
+      });
+    }
+
+    function applySchoolLogo(src) {
+      if (!src) return;
+      state.schoolLogoUrl = src;
+      renderLogoInSlots();
+      const fav = document.getElementById('dynamic-favicon');
+      if (fav && src !== '__svg_fallback__') fav.href = src;
+    }
+
+    function applyTeacherAvatar(src) {
+      if (!src) return;
+      state.teacherAvatarUrl = src;
+      const slot = document.getElementById('teacher-avatar-slot');
+      if (!slot) return;
+      const fallbackHandler = src === 'jaran-Profile_resize.jpg'
+        ? "if(!this.dataset.triedParent){this.dataset.triedParent='1';this.src='../jaran-Profile_resize.jpg';}else{this.parentElement.innerHTML='<span>จจ</span>';}"
+        : "this.parentElement.innerHTML='<span>จจ</span>'";
+      slot.innerHTML = `<img src="${escapeHtml(src)}" alt="นายจรัล จันทิพย์" class="w-full h-full object-cover object-top" onerror="${fallbackHandler}" />`;
+    }
+
+    function resolveAndProcessLogo(url) {
+      return new Promise((resolve) => {
+        if (!url || url === '__svg_fallback__') {
+          applySchoolLogo('__svg_fallback__');
+          resolve();
+          return;
+        }
+        const tryLoad = (targetUrl, allowParentRetry) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            try {
+              const transparentPng = removeOuterWhiteBackground(img, 420);
+              applySchoolLogo(transparentPng || targetUrl);
+            } catch (_) {
+              applySchoolLogo(targetUrl);
+            }
+            resolve();
+          };
+          img.onerror = () => {
+            if (allowParentRetry && targetUrl === 'pakhui292x396.jpg') {
+              tryLoad('../pakhui292x396.jpg', false);
+            } else {
+              applySchoolLogo('__svg_fallback__');
+              resolve();
+            }
+          };
+          img.src = targetUrl;
+        };
+        tryLoad(url, true);
+      });
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.evidences));
+      } catch (e) {
+        console.warn("LocalStorage quota warning:", e);
+      }
+    }
+
+    function saveCustomContentBackup() {
+      try {
+        localStorage.setItem(LOCAL_CONTENT_KEY, JSON.stringify(state.customContent));
+      } catch (e) {
+        console.warn("LocalStorage content save warning:", e);
+      }
+    }
+
+    function getIndicatorData(indObj) {
+      const override = state.customContent && state.customContent[indObj.id];
+      return override ? { ...indObj, ...override } : indObj;
+    }
+
+    function getChallengeData(chObj) {
+      const override = state.customContent && state.customContent[chObj.id];
+      return override ? { ...chObj, ...override } : chObj;
+    }
+
+    // Load data.json (for GitHub Pages / Vercel) and localStorage fallback
+    async function loadInitialData() {
+      const savedLogo = localStorage.getItem(LOCAL_LOGO_KEY);
+      const savedAvatar = localStorage.getItem(LOCAL_AVATAR_KEY);
+      const savedPinHash = localStorage.getItem(LOCAL_PIN_KEY);
+      let savedContent = null;
+      try {
+        const rawContent = localStorage.getItem(LOCAL_CONTENT_KEY);
+        if (rawContent) savedContent = JSON.parse(rawContent);
+      } catch (_) {}
+
+      let loadedFromJson = false;
+      let jsonLogoUrl = null;
+      let jsonAvatarUrl = null;
+      let jsonPinHash = null;
+      let jsonCustomContent = null;
+      try {
+        const res = await fetch('./data.json', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json)) {
+            state.evidences = json;
+            loadedFromJson = true;
+          } else if (json && Array.isArray(json.evidences)) {
+            state.evidences = json.evidences;
+            if (json.schoolLogoUrl) jsonLogoUrl = json.schoolLogoUrl;
+            if (json.teacherAvatarUrl) jsonAvatarUrl = json.teacherAvatarUrl;
+            if (json.teacherPinHash) jsonPinHash = json.teacherPinHash;
+            if (json.customContent && typeof json.customContent === 'object') {
+              jsonCustomContent = json.customContent;
+            }
+            loadedFromJson = true;
+          }
+        }
+      } catch (_) {
+        // data.json not present yet — normal when running locally
+      }
+
+      if (savedPinHash || jsonPinHash) {
+        state.teacherPinHash = savedPinHash || jsonPinHash;
+      }
+
+      if (jsonCustomContent || savedContent) {
+        state.customContent = { ...(jsonCustomContent || {}), ...(savedContent || {}) };
+      }
+
+      if (!loadedFromJson) {
+        try {
+          const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.evidences = parsed;
+          }
+        } catch (_) {}
+      }
+
+      // Resolve logo priority: savedLogo -> data.json logo -> pakhui292x396.jpg -> transparent SVG fallback
+      await resolveAndProcessLogo(savedLogo || jsonLogoUrl || 'pakhui292x396.jpg');
+      // Resolve teacher profile avatar priority: savedAvatar -> data.json avatar -> jaran-Profile_resize.jpg
+      applyTeacherAvatar(savedAvatar || jsonAvatarUrl || 'jaran-Profile_resize.jpg');
+
+      if (loadedFromJson) {
+        updateSyncStatus(true, "โหลดจาก data.json");
+      }
+      renderSidebar();
+      renderMainContent();
+    }
+
+    window.exportDataJson = function() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        fiscalYear: PA_DATA.profile.fiscalYear,
+        teacher: PA_DATA.profile.name,
+        school: PA_DATA.profile.school,
+        schoolLogoUrl: state.schoolLogoUrl,
+        teacherAvatarUrl: state.teacherAvatarUrl,
+        teacherPinHash: state.teacherPinHash,
+        customContent: state.customContent,
+        evidences: state.evidences
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('ส่งออกไฟล์ data.json แล้ว (นำไปอัปโหลดขึ้น GitHub/Vercel ได้เลย)');
+    };
+
+    window.importDataJson = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedList = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.evidences) ? parsed.evidences : null);
+
+          if (!importedList) {
+            showToast('รูปแบบไฟล์ data.json ไม่ถูกต้อง', 'error');
+            return;
+          }
+
+          state.evidences = importedList;
+          saveLocalBackup();
+
+          if (parsed && parsed.schoolLogoUrl) {
+            await resolveAndProcessLogo(parsed.schoolLogoUrl);
+            try { localStorage.setItem(LOCAL_LOGO_KEY, state.schoolLogoUrl); } catch (_) {}
+          }
+          if (parsed && parsed.teacherAvatarUrl) {
+            applyTeacherAvatar(parsed.teacherAvatarUrl);
+            try { localStorage.setItem(LOCAL_AVATAR_KEY, state.teacherAvatarUrl); } catch (_) {}
+          }
+          if (parsed && parsed.teacherPinHash) {
+            state.teacherPinHash = parsed.teacherPinHash;
+            try { localStorage.setItem(LOCAL_PIN_KEY, state.teacherPinHash); } catch (_) {}
+          }
+          if (parsed && parsed.customContent && typeof parsed.customContent === 'object') {
+            state.customContent = parsed.customContent;
+            saveCustomContentBackup();
+          }
+
+          updateSyncStatus(true, 'นำเข้าจาก data.json แล้ว');
+          renderSidebar();
+          renderMainContent();
+          showToast(`นำเข้าหลักฐานสำเร็จ ${importedList.length} รายการ`);
+        } catch (err) {
+          console.error(err);
+          showToast('ไม่สามารถอ่านไฟล์ JSON ได้', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
+    window.handleLogoUpload = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const transparentPng = removeOuterWhiteBackground(img, 420) || e.target.result;
+            applySchoolLogo(transparentPng);
+            try { localStorage.setItem(LOCAL_LOGO_KEY, transparentPng); } catch (_) {}
+            renderMainContent();
+            showToast('อัปเดตโลโก้โรงเรียนและลบพื้นหลังเรียบร้อยแล้ว');
+          } catch (err) {
+            showToast('ไม่สามารถประมวลผลโลโก้ได้', 'error');
+          }
+        };
+        img.onerror = () => showToast('ไฟล์รูปภาพไม่ถูกต้อง', 'error');
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    };
+
+    window.handleAvatarUpload = async function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file, 256, 0.85);
+        applyTeacherAvatar(compressed);
+        try { localStorage.setItem(LOCAL_AVATAR_KEY, compressed); } catch (_) {}
+        showToast('อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว');
+      } catch (err) {
+        showToast('ไม่สามารถประมวลผลรูปโปรไฟล์ได้', 'error');
+      }
+      event.target.value = '';
+    };
+
+    // Initialize Firebase safely (with graceful local/data.json fallback if config is absent)
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error("No Firebase config provided in environment");
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          state.user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          state.user = cred.user;
+        }
+
+        const colRef = collection(db, 'artifacts', state.appId, 'public', 'data', 'pa2570_evidences');
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.evidences = list;
+            state.isCloudConnected = true;
+            updateSyncStatus(true);
+            renderSidebar();
+            renderMainContent();
+          },
+          (error) => {
+            console.error("Firestore snapshot error:", error);
+            updateSyncStatus(false, "โหมดออฟไลน์");
+          }
+        );
+      } catch (err) {
+        console.warn("Running in local / data.json mode:", err.message);
+        if (state.evidences.length === 0) {
+          updateSyncStatus(false, "โหมดพร้อมขึ้น GitHub/Vercel");
+        }
+      }
+    }
+
+    function updateSyncStatus(connected, label = "") {
+      const statusEl = document.getElementById('sync-status');
+      if (!statusEl) return;
+      if (connected) {
+        statusEl.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-heading";
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${label || 'บันทึกคลาวด์อัตโนมัติ'}</span>`;
+      } else {
+        statusEl.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-heading";
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${label || 'บันทึกในเครื่อง / data.json'}</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS (URL CONVERSION, IMAGE COMPRESSION, TOAST)
+    // =========================================================================
+    function convertToEmbedUrl(url, type) {
+      if (!url) return '';
+      const cleanUrl = url.trim();
+
+      // Google Drive File Link -> Preview
+      const driveMatch = cleanUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                         cleanUrl.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+
+      if (type === 'video') {
+        // YouTube Watch / Short / Youtu.be -> Embed
+        const ytWatch = cleanUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+        if (ytWatch && ytWatch[1]) {
+          return `https://www.youtube.com/embed/${ytWatch[1]}`;
+        }
+      }
+      return cleanUrl;
+    }
+
+    function compressImage(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-navy-900' : 'bg-emerald-600';
+      const icon = type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+
+      toast.className = `pointer-events-auto ${bgClass} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-heading transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getEvidenceCount(targetId) {
+      return state.evidences.filter(ev => ev.targetId === targetId).length;
+    }
+
+    function getTargetLabel(targetId) {
+      if (targetId === 'workload') return 'ภาระงานตามเกณฑ์ ก.ค.ศ.';
+      for (const d of PA_DATA.domains) {
+        const ind = d.indicators.find(i => i.id === targetId);
+        if (ind) return `ตัวชี้วัดที่ ${ind.code} ${ind.title}`;
+      }
+      const ch = PA_DATA.challenges.find(c => c.id === targetId);
+      if (ch) return ch.shortTitle;
+      return '';
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & MODE CONTROLS
+    // =========================================================================
+    window.navigateTo = function(routeId) {
+      state.activeRoute = routeId;
+      state.activeFilter = 'all';
+      renderSidebar();
+      renderMainContent();
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleSidebar = function(show) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (show) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    };
+
+    window.setMode = function(isTeacher) {
+      if (!isTeacher) {
+        if (!state.isTeacherMode) return;
+        state.isTeacherMode = false;
+        updateModeButtons();
+        renderMainContent();
+        showToast('สลับเป็นโหมดผู้ประเมิน (ดูผลงานอย่างเดียว)', 'info');
+        return;
+      }
+      if (state.isTeacherMode) return;
+      openPinModal();
+    };
+
+    window.openPinModal = function() {
+      document.getElementById('pin-form').reset();
+      document.getElementById('pin-error').classList.add('hidden');
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById('pin-modal').classList.remove('hidden');
+      document.getElementById('change-pin-modal').classList.add('hidden');
+      document.getElementById('edit-content-modal').classList.add('hidden');
+      document.getElementById('add-evidence-modal').classList.add('hidden');
+      document.getElementById('viewer-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.add('hidden');
+      setTimeout(() => document.getElementById('pin-input').focus(), 80);
+    };
+
+    window.openChangePinModal = function() {
+      if (!state.isTeacherMode) return;
+      document.getElementById('change-pin-form').reset();
+      document.getElementById('change-pin-error').classList.add('hidden');
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById('change-pin-modal').classList.remove('hidden');
+      document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('edit-content-modal').classList.add('hidden');
+      document.getElementById('add-evidence-modal').classList.add('hidden');
+      document.getElementById('viewer-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.add('hidden');
+      setTimeout(() => document.getElementById('old-pin-input').focus(), 80);
+    };
+
+    window.togglePinVisibility = function(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    };
+
+    function updateModeButtons() {
+      const btnEval = document.getElementById('btn-mode-evaluator');
+      const btnTeach = document.getElementById('btn-mode-teacher');
+      const teacherTools = document.getElementById('sidebar-teacher-tools');
+      if (teacherTools) {
+        teacherTools.classList.toggle('hidden', !state.isTeacherMode);
+      }
+      if (state.isTeacherMode) {
+        btnTeach.className = "px-3 py-1.5 rounded-lg font-semibold bg-navy-900 text-white shadow-sm transition flex items-center gap-1.5";
+        btnEval.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-navy-900 transition flex items-center gap-1.5";
+      } else {
+        btnEval.className = "px-3 py-1.5 rounded-lg font-semibold bg-gold-600 text-white shadow-sm transition flex items-center gap-1.5";
+        btnTeach.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-navy-900 transition flex items-center gap-1.5";
+      }
+    }
+
+    // =========================================================================
+    // 5. SIDEBAR RENDERING
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      const itemCls = (id) => state.activeRoute === id
+        ? 'bg-navy-800 text-gold-400 font-semibold border-l-4 border-gold-500'
+        : 'text-slate-300 hover:bg-navy-800/60 hover:text-white border-l-4 border-transparent';
+
+      let html = `
+        <a href="../index.html" class="w-full flex items-center justify-between px-3 py-2 mb-2 rounded-xl bg-navy-950/60 hover:bg-navy-800 text-gold-300 hover:text-gold-200 border border-gold-500/30 text-xs font-semibold transition">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i><span>หน้าหลักรวมทุกปีงบฯ</span></span>
+          <i class="fa-solid fa-layer-group text-gold-400/80"></i>
+        </a>
+        <button onclick="navigateTo('home')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-r-xl transition ${itemCls('home')}">
+          <i class="fa-solid fa-house w-4 text-center"></i>
+          <span>หน้าแรก (ภาพรวม)</span>
+        </button>
+        <button onclick="navigateTo('workload')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-r-xl transition ${itemCls('workload')}">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-briefcase w-4 text-center"></i><span>ภาระงาน ก.ค.ศ.</span></span>
+          ${getEvidenceCount('workload') > 0 ? `<span class="text-[10px] bg-gold-500/20 text-gold-400 px-1.5 py-0.5 rounded-md">${getEvidenceCount('workload')}</span>` : ''}
+        </button>
+      `;
+
+      // Domains 1-3
+      PA_DATA.domains.forEach(domain => {
+        html += `
+          <div class="pt-3.5 pb-1 px-3 text-xs font-semibold tracking-wide text-slate-400 flex items-center gap-2">
+            <i class="fa-solid ${domain.icon} text-gold-500"></i>
+            <span class="truncate">${domain.shortTitle}</span>
+          </div>
+          <div class="space-y-0.5">
+        `;
+        domain.indicators.forEach(rawInd => {
+          const ind = getIndicatorData(rawInd);
+          const count = getEvidenceCount(ind.id);
+          html += `
+            <button onclick="navigateTo('${ind.id}')" class="w-full flex items-center justify-between gap-2 pl-5 pr-3 py-2.5 rounded-r-xl text-left text-[13.5px] transition ${itemCls(ind.id)}">
+              <span class="truncate"><strong class="text-gold-400/90 mr-1">${ind.code}</strong> ${escapeHtml(ind.title)}</span>
+              ${count > 0 ? `<span class="shrink-0 text-[11px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-md font-semibold">${count}</span>` : ''}
+            </button>
+          `;
+        });
+        html += `</div>`;
+      });
+
+      // Challenging Issues
+      html += `
+        <div class="pt-3.5 pb-1 px-3 text-xs font-semibold tracking-wide text-slate-400 flex items-center gap-2">
+          <i class="fa-solid fa-lightbulb text-gold-500"></i>
+          <span>ประเด็นท้าทาย ปีงบฯ 2570</span>
+        </div>
+        <div class="space-y-0.5">
+      `;
+      PA_DATA.challenges.forEach(ch => {
+        const count = getEvidenceCount(ch.id);
+        html += `
+          <button onclick="navigateTo('${ch.id}')" class="w-full flex items-center justify-between gap-2 pl-5 pr-3 py-2.5 rounded-r-xl text-left text-[13.5px] transition ${itemCls(ch.id)}">
+            <span class="truncate">${ch.shortTitle}</span>
+            ${count > 0 ? `<span class="shrink-0 text-[11px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-md font-semibold">${count}</span>` : ''}
+          </button>
+        `;
+      });
+      html += `</div>`;
+
+      nav.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. MAIN CONTENT VIEWS
+    // =========================================================================
+    function renderMainContent() {
+      const container = document.getElementById('main-content');
+      if (state.activeRoute === 'home') {
+        container.innerHTML = renderHomeView();
+      } else if (state.activeRoute === 'workload') {
+        container.innerHTML = renderWorkloadView();
+      } else if (state.activeRoute.startsWith('ind-')) {
+        container.innerHTML = renderIndicatorView(state.activeRoute);
+      } else if (state.activeRoute.startsWith('challenge-')) {
+        container.innerHTML = renderChallengeView(state.activeRoute);
+      }
+    }
+
+    // --- 6.1 HOME VIEW ---
+    function renderHomeView() {
+      const p = PA_DATA.profile;
+
+      // Calculate progress
+      const allIndicators = PA_DATA.domains.flatMap(d => d.indicators);
+      const completedInd = allIndicators.filter(i => getEvidenceCount(i.id) > 0).length;
+      const completedCh = PA_DATA.challenges.filter(c => getEvidenceCount(c.id) > 0).length;
+      const totalItems = allIndicators.length + PA_DATA.challenges.length;
+      const totalCompleted = completedInd + completedCh;
+      const overallPct = Math.round((totalCompleted / totalItems) * 100);
+
+      const domainCards = PA_DATA.domains.map(d => {
+        const done = d.indicators.filter(i => getEvidenceCount(i.id) > 0).length;
+        const pct = Math.round((done / d.indicators.length) * 100);
+        const totalEv = d.indicators.reduce((sum, i) => sum + getEvidenceCount(i.id), 0);
+        return `
+          <div onclick="navigateTo('${d.indicators[0].id}')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-navy-700/40 transition group">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="w-11 h-11 rounded-xl bg-navy-50 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 flex items-center justify-center text-lg transition">
+                <i class="fa-solid ${d.icon}"></i>
+              </div>
+              <span class="text-xs font-heading font-semibold px-2.5 py-1 rounded-full ${done === d.indicators.length ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                ${done}/${d.indicators.length} ตัวชี้วัด
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-navy-900 text-base mb-1">${d.title}</h3>
+            <p class="text-xs text-slate-500 mb-3">หลักฐานที่บันทึกแล้วทั้งหมด ${totalEv} รายการ</p>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div class="bg-navy-800 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-6">
+          <!-- Academic Hero Banner with Official School Logo -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white p-6 sm:p-8 lg:p-10 shadow-lg border border-navy-700">
+            <div class="absolute top-0 right-0 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 max-w-2xl text-center sm:text-left">
+                <!-- Transparent School Logo (No White Box) -->
+                <div class="flex flex-col items-center shrink-0">
+                  <div class="school-logo-slot w-20 h-24 sm:w-24 sm:h-28 flex items-center justify-center">
+                    ${state.schoolLogoUrl === '__svg_fallback__'
+                      ? SCHOOL_LOGO_FALLBACK_SVG
+                      : `<img src="${escapeHtml(state.schoolLogoUrl)}" alt="ตราโรงเรียนบ้านป่าขุย" class="school-logo-img w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]" />`
+                    }
+                  </div>
+                  <span class="mt-2 px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-[11px] font-heading font-semibold tracking-wide">
+                    "${p.motto}"
+                  </span>
+                </div>
+
+                <!-- Report & Teacher Info -->
+                <div class="space-y-2.5">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-300 text-xs font-heading font-semibold">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>รายงานผลการปฏิบัติงานและพัฒนางานตามข้อตกลงในการพัฒนางาน (วPA) ประจำปีงบประมาณ พ.ศ. ${p.fiscalYear}</span>
+                  </div>
+                  <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+                    ${p.name}
+                  </h1>
+                  <p class="text-gold-400 font-heading font-semibold text-sm sm:text-base">${p.position}</p>
+                  <div class="text-sm text-slate-200 space-y-1 pt-1">
+                    <p><i class="fa-solid fa-school w-5 text-gold-400"></i> ${p.school} • ${p.area}</p>
+                    <p><i class="fa-solid fa-calendar-days w-5 text-gold-400"></i> รอบการประเมิน: ${p.period}</p>
+                    <p><i class="fa-solid fa-chalkboard w-5 text-gold-400"></i> ${p.classroomType}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Expected Level Card -->
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 lg:w-72 shrink-0 space-y-3">
+                <div class="text-xs font-heading uppercase tracking-wider text-gold-300 font-semibold">ระดับการปฏิบัติที่คาดหวัง</div>
+                <div class="font-heading text-xl font-bold text-white">${p.expectedLevel}</div>
+                <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
+                  <span>ความคืบหน้าหลักฐานรวม</span>
+                  <span class="font-heading font-bold text-gold-400 text-sm">${overallPct}%</span>
+                </div>
+                <div class="w-full bg-navy-950/60 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-gold-500 to-gold-400 h-full rounded-full transition-all duration-500" style="width: ${overallPct}%"></div>
+                </div>
+                <div class="text-[11px] text-slate-300">บันทึกหลักฐานแล้ว ${state.evidences.length} รายการ (ครบ ${totalCompleted}/${totalItems} หัวข้อ)</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Evaluation Structure Summary (60 / 40 Score) -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex flex-col items-center justify-center shrink-0 font-heading">
+                <span class="text-xl font-bold leading-none">60</span>
+                <span class="text-[10px]">คะแนน</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="font-heading font-bold text-navy-900 text-base">ส่วนที่ 1 งานตามมาตรฐานตำแหน่ง</h2>
+                <p class="text-xs text-slate-500 mt-0.5">3 ด้าน 15 ตัวชี้วัด • มีหลักฐานแล้ว ${completedInd}/15 ตัวชี้วัด</p>
+              </div>
+              <button onclick="navigateTo('workload')" class="px-3 py-1.5 rounded-xl bg-navy-50 hover:bg-navy-100 text-navy-900 text-xs font-heading font-semibold transition shrink-0">
+                ดูภาระงาน
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gold-600 text-white flex flex-col items-center justify-center shrink-0 font-heading">
+                <span class="text-xl font-bold leading-none">40</span>
+                <span class="text-[10px]">คะแนน</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="font-heading font-bold text-navy-900 text-base">ส่วนที่ 2 ประเด็นท้าทาย (2 เรื่อง)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">วงจรไฟฟ้าอย่างง่าย (PBL) & App Lab Code.org • มีหลักฐานแล้ว ${completedCh}/2 เรื่อง</p>
+              </div>
+              <button onclick="navigateTo('challenge-1')" class="px-3 py-1.5 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 text-xs font-heading font-semibold transition shrink-0">
+                เปิดดู
+              </button>
+            </div>
+          </section>
+
+          <!-- 3 Domains Quick Access -->
+          <section>
+            <h2 class="font-heading font-bold text-lg text-navy-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-gold-600"></i>
+              <span>ส่วนที่ 1: ข้อตกลงในการพัฒนางานตามมาตรฐานตำแหน่ง (3 ด้าน)</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${domainCards}
+            </div>
+          </section>
+
+          <!-- 2 Challenging Issues Quick Access -->
+          <section>
+            <h2 class="font-heading font-bold text-lg text-navy-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-gold-600"></i>
+              <span>ส่วนที่ 2: ประเด็นท้าทายในการพัฒนาผลลัพธ์การเรียนรู้ของผู้เรียน</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${PA_DATA.challenges.map(rawCh => {
+                const ch = getChallengeData(rawCh);
+                const count = getEvidenceCount(ch.id);
+                return `
+                  <div onclick="navigateTo('${ch.id}')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/60 transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-gold-100 text-gold-700 text-xs font-heading font-bold">ประเด็นท้าทายที่ ${ch.number}</span>
+                        <span class="text-xs font-heading text-slate-500"><i class="fa-solid fa-paperclip mr-1"></i>${count} หลักฐาน</span>
+                      </div>
+                      <h3 class="font-heading font-bold text-navy-900 text-sm sm:text-base leading-snug mb-2">${escapeHtml(ch.title)}</h3>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-heading font-semibold text-navy-800">
+                      <span>คลิกเพื่อดูรายละเอียดและคลังหลักฐาน</span>
+                      <i class="fa-solid fa-arrow-right text-gold-600"></i>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- 6.2 WORKLOAD VIEW ---
+    function renderWorkloadView() {
+      const w = PA_DATA.workload;
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+              <div>
+                <span class="text-xs font-heading font-bold text-gold-600 uppercase tracking-wider">ส่วนที่ 1 ข้อ 1</span>
+                <h1 class="font-heading text-2xl font-bold text-navy-900 mt-0.5">${w.title}</h1>
+                <p class="text-sm text-slate-500 mt-1">${w.subtitle}</p>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-navy-900 text-white font-heading text-center">
+                <div class="text-[11px] text-gold-400">ชั่วโมงสอนตามตารางสอน</div>
+                <div class="text-lg font-bold">24 ชม./สัปดาห์</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              ${w.sections.map(sec => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 print-break-inside-avoid">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h2 class="font-heading font-bold text-navy-900 text-base flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-sm"><i class="fa-solid ${sec.icon}"></i></span>
+                      <span>${sec.code} ${sec.title}</span>
+                    </h2>
+                    <span class="text-xs font-heading font-semibold px-2.5 py-1 rounded-lg bg-gold-100 text-gold-700 shrink-0">${sec.hours}</span>
+                  </div>
+                  <ul class="space-y-2 text-sm">
+                    ${sec.items.map(it => `
+                      <li class="flex items-center justify-between gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-100">
+                        <span class="text-slate-700">${it.name}</span>
+                        <span class="text-xs font-heading font-semibold text-navy-800 shrink-0">${it.detail}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${renderEvidenceSection('workload', 'เอกสารตารางสอน (PDF) และหลักฐานภาระงาน')}
+        </div>
+      `;
+    }
+
+    // --- 6.3 INDICATOR VIEW ---
+    function renderIndicatorView(indId) {
+      let domainObj = null;
+      let rawIndObj = null;
+      for (const d of PA_DATA.domains) {
+        const found = d.indicators.find(i => i.id === indId);
+        if (found) {
+          domainObj = d;
+          rawIndObj = found;
+          break;
+        }
+      }
+      if (!rawIndObj) return '';
+      const indObj = getIndicatorData(rawIndObj);
+
+      return `
+        <div class="space-y-6">
+          <!-- Indicator Header -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-heading font-semibold text-gold-700">
+                <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-gold-400">ด้านที่ ${domainObj.number}</span>
+                <span>${domainObj.title}</span>
+              </div>
+              ${state.isTeacherMode ? `
+                <button onclick="openEditContentModal('indicator', '${indObj.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-heading font-semibold transition flex items-center gap-1.5 shadow-sm">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <span>แก้ไขข้อความ</span>
+                </button>
+              ` : ''}
+            </div>
+            <h1 class="font-heading text-xl sm:text-2xl font-bold text-navy-900">
+              ตัวชี้วัดที่ ${indObj.code} ${escapeHtml(indObj.title)}
+            </h1>
+            <p class="text-base text-slate-700 mt-2.5 bg-navy-50/70 p-4 rounded-xl border-l-4 border-navy-800 leading-relaxed">
+              <strong class="font-heading text-navy-900">ลักษณะงานที่ปฏิบัติตามมาตรฐานตำแหน่ง:</strong> ${escapeHtml(indObj.standard)}
+            </p>
+
+            <!-- 3-Part Academic Card: Tasks, Outcomes, Indicators -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
+              <!-- Tasks -->
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 print-break-inside-avoid">
+                <h2 class="font-heading font-bold text-navy-900 text-[15px] mb-2.5 flex items-center gap-2">
+                  <i class="fa-solid fa-list-check text-navy-700"></i>
+                  <span>งานที่จะดำเนินการพัฒนา (Tasks)</span>
+                </h2>
+                <ul class="space-y-2 text-base text-slate-700 list-disc pl-4 leading-relaxed">
+                  ${indObj.tasks.map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- Outcomes -->
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 print-break-inside-avoid">
+                <h2 class="font-heading font-bold text-navy-900 text-[15px] mb-2.5 flex items-center gap-2">
+                  <i class="fa-solid fa-bullseye text-gold-600"></i>
+                  <span>ผลลัพธ์ที่คาดหวัง (Outcomes)</span>
+                </h2>
+                <ul class="space-y-2 text-base text-slate-700 list-disc pl-4 leading-relaxed">
+                  ${indObj.outcomes.map(o => `<li>${escapeHtml(o)}</li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- Indicators -->
+              <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 print-break-inside-avoid">
+                <h2 class="font-heading font-bold text-emerald-900 text-[15px] mb-2.5 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-line text-emerald-600"></i>
+                  <span>ตัวชี้วัดที่เกิดขึ้นกับผู้เรียน (Indicators)</span>
+                </h2>
+                <p class="text-base text-slate-700 leading-relaxed">${escapeHtml(indObj.indicatorText)}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence Repository -->
+          ${renderEvidenceSection(indObj.id, `คลังหลักฐานและผลงานประกอบการประเมิน ตัวชี้วัดที่ ${indObj.code}`)}
+        </div>
+      `;
+    }
+
+    // --- 6.4 CHALLENGING ISSUE VIEW ---
+    function renderChallengeView(chId) {
+      const rawCh = PA_DATA.challenges.find(c => c.id === chId);
+      if (!rawCh) return '';
+      const ch = getChallengeData(rawCh);
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gold-100 text-gold-700 text-xs font-heading font-bold">
+                  <i class="fa-solid fa-lightbulb"></i> ส่วนที่ 2 ประเด็นท้าทายที่ ${ch.number} (ประจำปีงบประมาณ 2570)
+                </span>
+                ${state.isTeacherMode ? `
+                  <button onclick="openEditContentModal('challenge', '${ch.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-heading font-semibold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>แก้ไขข้อความ</span>
+                  </button>
+                ` : ''}
+              </div>
+              <h1 class="font-heading text-xl sm:text-2xl font-bold text-navy-900 leading-snug">${escapeHtml(ch.title)}</h1>
+            </div>
+
+            <!-- 1. Problem -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 print-break-inside-avoid">
+              <h2 class="font-heading font-bold text-navy-900 text-base mb-2 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-400 text-xs flex items-center justify-center">1</span>
+                สภาพปัญหาการจัดการเรียนรู้และคุณภาพการเรียนรู้ของผู้เรียน
+              </h2>
+              <p class="text-base text-slate-700 leading-relaxed">${escapeHtml(ch.problem)}</p>
+            </div>
+
+            <!-- 2. Methods -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 print-break-inside-avoid">
+              <h2 class="font-heading font-bold text-navy-900 text-base mb-2.5 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-400 text-xs flex items-center justify-center">2</span>
+                วิธีการดำเนินการให้บรรลุผล
+              </h2>
+              <ol class="space-y-2 text-base text-slate-700 list-decimal pl-5 leading-relaxed">
+                ${ch.methods.map(m => `<li>${escapeHtml(m)}</li>`).join('')}
+              </ol>
+            </div>
+
+            <!-- 3. Expected Outcomes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-inside-avoid">
+              <div class="rounded-2xl border border-navy-200 bg-navy-50/60 p-5">
+                <h2 class="font-heading font-bold text-navy-900 text-[15px] mb-2 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-column text-navy-700"></i>
+                  3.1 ผลลัพธ์การพัฒนาที่คาดหวัง (เชิงปริมาณ)
+                </h2>
+                <ul class="space-y-2 text-base text-slate-700 list-disc pl-4 leading-relaxed">
+                  ${ch.quantitative.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
+                <h2 class="font-heading font-bold text-emerald-900 text-[15px] mb-2 flex items-center gap-2">
+                  <i class="fa-solid fa-star text-emerald-600"></i>
+                  3.2 ผลลัพธ์การพัฒนาที่คาดหวัง (เชิงคุณภาพ)
+                </h2>
+                <p class="text-base text-slate-700 leading-relaxed">${escapeHtml(ch.qualitative)}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence Repository -->
+          ${renderEvidenceSection(ch.id, `คลังหลักฐานและผลงานประกอบ ประเด็นท้าทายที่ ${ch.number}`)}
+        </div>
+      `;
+    }
+
+    // --- 6.5 EVIDENCE REPOSITORY COMPONENT ---
+    function renderEvidenceSection(targetId, headingTitle) {
+      const allItems = state.evidences.filter(ev => ev.targetId === targetId);
+      const filtered = state.activeFilter === 'all'
+        ? allItems
+        : allItems.filter(ev => ev.type === state.activeFilter);
+
+      const counts = {
+        all: allItems.length,
+        image: allItems.filter(e => e.type === 'image').length,
+        pdf: allItems.filter(e => e.type === 'pdf').length,
+        video: allItems.filter(e => e.type === 'video').length
+      };
+
+      const filterBtn = (key, label, icon) => {
+        const active = state.activeFilter === key;
+        return `
+          <button onclick="setFilter('${key}')" class="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold transition flex items-center gap-1.5 ${active ? 'bg-navy-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            <i class="fa-solid ${icon}"></i>
+            <span>${label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-gold-500 text-navy-950' : 'bg-white text-slate-600'}">${counts[key]}</span>
+          </button>
+        `;
+      };
+
+      let cardsHtml = '';
+      if (filtered.length === 0) {
+        cardsHtml = `
+          <div class="text-center py-12 px-4 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <p class="font-heading font-semibold text-slate-600 text-sm">ยังไม่มีหลักฐานในหมวดหมู่นี้</p>
+            <p class="text-xs text-slate-400 mt-1">${state.isTeacherMode ? 'คลิกปุ่ม "+ เพิ่มผลงาน/หลักฐาน" ด้านบนเพื่ออัปโหลดรูปภาพ ไฟล์ PDF หรือคลิปวิดีโอ' : 'รอครูผู้สอนอัปโหลดหลักฐานประกอบการประเมิน'}</p>
+          </div>
+        `;
+      } else {
+        cardsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map(ev => {
+              let thumbHtml = '';
+              let badgeHtml = '';
+              if (ev.type === 'image') {
+                thumbHtml = `<img src="${escapeHtml(ev.url)}" alt="${escapeHtml(ev.title)}" onerror="this.src='https://placehold.co/600x400/E2E8F0/475569?text=Image+Not+Found'" class="w-full h-44 object-cover group-hover:scale-105 transition duration-300" />`;
+                badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-heading font-semibold"><i class="fa-solid fa-image mr-1"></i>รูปภาพ</span>`;
+              } else if (ev.type === 'pdf') {
+                thumbHtml = `
+                  <div class="w-full h-44 bg-gradient-to-br from-rose-50 to-slate-100 flex flex-col items-center justify-center text-rose-600">
+                    <i class="fa-solid fa-file-pdf text-5xl mb-2 group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-heading font-semibold text-rose-700">คลิกเพื่อเปิดอ่านเอกสาร PDF</span>
+                  </div>`;
+                badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-heading font-semibold"><i class="fa-solid fa-file-pdf mr-1"></i>ไฟล์ PDF</span>`;
+              } else {
+                thumbHtml = `
+                  <div class="w-full h-44 bg-gradient-to-br from-navy-900 to-blue-900 flex flex-col items-center justify-center text-white">
+                    <div class="w-14 h-14 rounded-full bg-gold-500/90 text-navy-950 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                      <i class="fa-solid fa-play ml-0.5"></i>
+                    </div>
+                    <span class="text-xs font-heading font-medium text-slate-200 mt-2.5">คลิกเพื่อรับชมคลิปวิดีโอ</span>
+                  </div>`;
+                badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-heading font-semibold"><i class="fa-solid fa-video mr-1"></i>คลิปวิดีโอ</span>`;
+              }
+
+              return `
+                <article onclick="openViewer('${ev.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-navy-700/40 transition group flex flex-col print-break-inside-avoid">
+                  <div class="relative overflow-hidden bg-slate-100">
+                    ${thumbHtml}
+                    <div class="absolute top-2.5 left-2.5">${badgeHtml}</div>
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 class="font-heading font-bold text-navy-900 text-sm line-clamp-2 group-hover:text-gold-700 transition">${escapeHtml(ev.title)}</h3>
+                      ${ev.description ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(ev.description)}</p>` : ''}
+                    </div>
+                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-heading">
+                      <span><i class="fa-regular fa-calendar mr-1"></i>${ev.date ? escapeHtml(ev.date) : 'ไม่ระบุวันที่'}</span>
+                      <span class="text-navy-700 font-semibold">เปิดดู <i class="fa-solid fa-chevron-right text-[9px] ml-0.5"></i></span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="font-heading font-bold text-lg text-navy-900 flex items-center gap-2">
+                <i class="fa-solid fa-box-archive text-gold-600"></i>
+                <span>${headingTitle}</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">รองรับรูปภาพกิจกรรม เอกสาร PDF และคลิปวิดีโอประกอบการประเมิน</p>
+            </div>
+            ${state.isTeacherMode ? `
+              <button onclick="openAddModal('${targetId}')" class="no-print px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-heading font-semibold shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-plus text-gold-400"></i>
+                <span>เพิ่มผลงาน / หลักฐาน</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-2">
+            ${filterBtn('all', 'ทั้งหมด', 'fa-border-all')}
+            ${filterBtn('image', 'รูปภาพ', 'fa-image')}
+            ${filterBtn('pdf', 'ไฟล์ PDF', 'fa-file-pdf')}
+            ${filterBtn('video', 'คลิปวิดีโอ', 'fa-video')}
+          </div>
+
+          <!-- Cards Grid -->
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    window.setFilter = function(filterKey) {
+      state.activeFilter = filterKey;
+      renderMainContent();
+    };
+
+    // =========================================================================
+    // 7. MODALS (ADD EVIDENCE, VIEWER LIGHTBOX, DELETE CONFIRM)
+    // =========================================================================
+    let currentModalTargetId = null;
+
+    window.openAddModal = function(targetId) {
+      currentModalTargetId = targetId;
+      state.pendingImageDataUrl = null;
+      document.getElementById('evidence-form').reset();
+      document.getElementById('image-preview-wrap').classList.add('hidden');
+      document.getElementById('modal-target-label').textContent = getTargetLabel(targetId);
+      document.getElementById('ev-date').value = new Date().toISOString().split('T')[0];
+      toggleMediaInputs('image');
+
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById('add-evidence-modal').classList.remove('hidden');
+      document.getElementById('viewer-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('change-pin-modal').classList.add('hidden');
+      document.getElementById('edit-content-modal').classList.add('hidden');
+    };
+
+    window.toggleMediaInputs = function(type) {
+      document.getElementById('input-group-image').classList.toggle('hidden', type !== 'image');
+      document.getElementById('input-group-pdf').classList.toggle('hidden', type !== 'pdf');
+      document.getElementById('input-group-video').classList.toggle('hidden', type !== 'video');
+    };
+
+    window.closeAllModals = function() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.getElementById('add-evidence-modal').classList.add('hidden');
+      document.getElementById('viewer-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('change-pin-modal').classList.add('hidden');
+      document.getElementById('edit-content-modal').classList.add('hidden');
+      // Clear iframe to stop video playback
+      document.getElementById('viewer-body').innerHTML = '';
+    };
+
+    // Open Edit Academic Content Modal (Teacher Mode)
+    window.openEditContentModal = function(type, targetId) {
+      if (!state.isTeacherMode) return;
+      state.editingTargetType = type;
+      state.editingTargetId = targetId;
+
+      const fieldsWrap = document.getElementById('edit-content-fields');
+      const subtitleEl = document.getElementById('edit-content-subtitle');
+
+      if (type === 'indicator') {
+        let rawInd = null;
+        for (const d of PA_DATA.domains) {
+          const found = d.indicators.find(i => i.id === targetId);
+          if (found) { rawInd = found; break; }
+        }
+        if (!rawInd) return;
+        const ind = getIndicatorData(rawInd);
+        subtitleEl.textContent = `ตัวชี้วัดที่ ${ind.code} ${ind.title}`;
+
+        fieldsWrap.innerHTML = `
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">ชื่อตัวชี้วัด</label>
+            <input type="text" id="edit-ind-title" required value="${escapeHtml(ind.title)}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">ลักษณะงานที่ปฏิบัติตามมาตรฐานตำแหน่ง</label>
+            <textarea id="edit-ind-standard" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ind.standard)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">งานที่จะดำเนินการพัฒนา (Tasks) <span class="text-slate-400 font-normal">(แยกแต่ละข้อด้วยการขึ้นบรรทัดใหม่)</span></label>
+            <textarea id="edit-ind-tasks" rows="4" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ind.tasks.join('\n'))}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">ผลลัพธ์ที่คาดหวัง (Outcomes) <span class="text-slate-400 font-normal">(แยกแต่ละข้อด้วยการขึ้นบรรทัดใหม่)</span></label>
+            <textarea id="edit-ind-outcomes" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ind.outcomes.join('\n'))}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">ตัวชี้วัดที่เกิดขึ้นกับผู้เรียน (Indicators)</label>
+            <textarea id="edit-ind-indicatorText" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ind.indicatorText)}</textarea>
+          </div>
+        `;
+      } else if (type === 'challenge') {
+        const rawCh = PA_DATA.challenges.find(c => c.id === targetId);
+        if (!rawCh) return;
+        const ch = getChallengeData(rawCh);
+        subtitleEl.textContent = `ประเด็นท้าทายที่ ${ch.number}`;
+
+        fieldsWrap.innerHTML = `
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">ชื่อเรื่องประเด็นท้าทาย</label>
+            <textarea id="edit-ch-title" rows="2" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ch.title)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">1. สภาพปัญหาการจัดการเรียนรู้และคุณภาพการเรียนรู้ของผู้เรียน</label>
+            <textarea id="edit-ch-problem" rows="4" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ch.problem)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">2. วิธีการดำเนินการให้บรรลุผล <span class="text-slate-400 font-normal">(แยกแต่ละข้อด้วยการขึ้นบรรทัดใหม่)</span></label>
+            <textarea id="edit-ch-methods" rows="4" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ch.methods.join('\n'))}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">3.1 ผลลัพธ์เชิงปริมาณ <span class="text-slate-400 font-normal">(แยกแต่ละข้อด้วยการขึ้นบรรทัดใหม่)</span></label>
+            <textarea id="edit-ch-quantitative" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ch.quantitative.join('\n'))}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-semibold text-navy-900 mb-1">3.2 ผลลัพธ์เชิงคุณภาพ</label>
+            <textarea id="edit-ch-qualitative" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">${escapeHtml(ch.qualitative)}</textarea>
+          </div>
+        `;
+      }
+
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById('edit-content-modal').classList.remove('hidden');
+      document.getElementById('add-evidence-modal').classList.add('hidden');
+      document.getElementById('viewer-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('change-pin-modal').classList.add('hidden');
+    };
+
+    window.resetCurrentContentToDefault = function() {
+      const targetId = state.editingTargetId;
+      if (!targetId) return;
+      delete state.customContent[targetId];
+      saveCustomContentBackup();
+      closeAllModals();
+      renderSidebar();
+      renderMainContent();
+      showToast('คืนค่าข้อความเริ่มต้นตามแบบ PA 1/ส เรียบร้อยแล้ว', 'info');
+    };
+
+    document.getElementById('edit-content-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const targetId = state.editingTargetId;
+      const type = state.editingTargetType;
+      if (!targetId || !type) return;
+
+      const splitLines = (val) => val.split('\n').map(s => s.trim()).filter(Boolean);
+
+      if (type === 'indicator') {
+        state.customContent[targetId] = {
+          title: document.getElementById('edit-ind-title').value.trim(),
+          standard: document.getElementById('edit-ind-standard').value.trim(),
+          tasks: splitLines(document.getElementById('edit-ind-tasks').value),
+          outcomes: splitLines(document.getElementById('edit-ind-outcomes').value),
+          indicatorText: document.getElementById('edit-ind-indicatorText').value.trim()
+        };
+      } else if (type === 'challenge') {
+        state.customContent[targetId] = {
+          title: document.getElementById('edit-ch-title').value.trim(),
+          problem: document.getElementById('edit-ch-problem').value.trim(),
+          methods: splitLines(document.getElementById('edit-ch-methods').value),
+          quantitative: splitLines(document.getElementById('edit-ch-quantitative').value),
+          qualitative: document.getElementById('edit-ch-qualitative').value.trim()
+        };
+      }
+
+      saveCustomContentBackup();
+      closeAllModals();
+      renderSidebar();
+      renderMainContent();
+      showToast('บันทึกข้อความเรียบร้อยแล้ว (อย่าลืมกดส่งออก JSON เพื่ออัปเดตบนเว็บจริง)');
+    });
+
+    // Verify Teacher Mode PIN
+    document.getElementById('pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('pin-input').value;
+      const errEl = document.getElementById('pin-error');
+      if (hashPin(entered) === state.teacherPinHash) {
+        state.isTeacherMode = true;
+        closeAllModals();
+        updateModeButtons();
+        renderMainContent();
+        showToast('ยืนยันตัวตนสำเร็จ เข้าสู่โหมดครูผู้สอนแล้ว');
+      } else {
+        errEl.classList.remove('hidden');
+        const input = document.getElementById('pin-input');
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    // Change Teacher Mode PIN
+    document.getElementById('change-pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const oldPin = document.getElementById('old-pin-input').value;
+      const newPin = document.getElementById('new-pin-input').value.trim();
+      const confirmPin = document.getElementById('confirm-pin-input').value.trim();
+      const errEl = document.getElementById('change-pin-error');
+
+      if (hashPin(oldPin) !== state.teacherPinHash) {
+        errEl.textContent = 'รหัสผ่านเดิมไม่ถูกต้อง';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (newPin.length < 4) {
+        errEl.textContent = 'รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (newPin !== confirmPin) {
+        errEl.textContent = 'รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.teacherPinHash = hashPin(newPin);
+      try { localStorage.setItem(LOCAL_PIN_KEY, state.teacherPinHash); } catch (_) {}
+      closeAllModals();
+      showToast('เปลี่ยนรหัสผ่านครูผู้สอนเรียบร้อยแล้ว (อย่าลืมกดส่งออก JSON เพื่ออัปเดต)');
+    });
+
+    // Image file upload compression handler
+    document.getElementById('ev-image-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file);
+        state.pendingImageDataUrl = compressed;
+        document.getElementById('image-preview').src = compressed;
+        document.getElementById('image-preview-wrap').classList.remove('hidden');
+      } catch (err) {
+        showToast('ไม่สามารถประมวลผลรูปภาพได้', 'error');
+      }
+    });
+
+    // Save Evidence Form Submit
+    document.getElementById('evidence-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const type = document.querySelector('input[name="mediaType"]:checked').value;
+      const title = document.getElementById('ev-title').value.trim();
+      const date = document.getElementById('ev-date').value;
+      const description = document.getElementById('ev-desc').value.trim();
+
+      let finalUrl = '';
+      if (type === 'image') {
+        finalUrl = state.pendingImageDataUrl || document.getElementById('ev-image-url').value.trim();
+        if (!finalUrl) {
+          showToast('กรุณาอัปโหลดรูปภาพหรือวางลิงก์รูปภาพ', 'error');
+          return;
+        }
+      } else if (type === 'pdf') {
+        finalUrl = document.getElementById('ev-pdf-url').value.trim();
+        if (!finalUrl) {
+          showToast('กรุณาวางลิงก์ไฟล์ PDF', 'error');
+          return;
+        }
+      } else if (type === 'video') {
+        finalUrl = document.getElementById('ev-video-url').value.trim();
+        if (!finalUrl) {
+          showToast('กรุณาวางลิงก์คลิปวิดีโอ', 'error');
+          return;
+        }
+      }
+
+      const newDoc = {
+        targetId: currentModalTargetId,
+        type,
+        title,
+        description,
+        date,
+        url: finalUrl,
+        createdAt: Date.now()
+      };
+
+      const btn = document.getElementById('btn-save-evidence');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...`;
+
+      try {
+        if (state.db && state.user) {
+          const colRef = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'pa2570_evidences');
+          await addDoc(colRef, newDoc);
+        } else {
+          // Local / data.json mode
+          state.evidences.unshift({ id: 'local-' + Date.now(), ...newDoc });
+          saveLocalBackup();
+          renderSidebar();
+          renderMainContent();
+        }
+        closeAllModals();
+        showToast('บันทึกหลักฐานเรียบร้อยแล้ว');
+      } catch (err) {
+        console.error(err);
+        showToast('เกิดข้อผิดพลาดในการบันทึกข้อมูล', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up text-gold-400"></i><span>บันทึกหลักฐาน</span>`;
+      }
+    });
+
+    // Open Media Viewer Lightbox
+    window.openViewer = function(evId) {
+      const ev = state.evidences.find(item => item.id === evId);
+      if (!ev) return;
+
+      document.getElementById('viewer-title').textContent = ev.title;
+      document.getElementById('viewer-meta').textContent = `${getTargetLabel(ev.targetId)} • ${ev.date || 'ไม่ระบุวันที่'}`;
+      document.getElementById('viewer-desc').textContent = ev.description || 'ไม่มีคำอธิบายเพิ่มเติม';
+
+      const extLink = document.getElementById('viewer-external-link');
+      if (ev.url.startsWith('data:')) {
+        extLink.classList.add('hidden');
+      } else {
+        extLink.classList.remove('hidden');
+        extLink.href = ev.url;
+      }
+
+      const body = document.getElementById('viewer-body');
+      if (ev.type === 'image') {
+        body.innerHTML = `<img src="${escapeHtml(ev.url)}" alt="${escapeHtml(ev.title)}" class="max-w-full max-h-[70vh] object-contain" />`;
+      } else {
+        const embedUrl = convertToEmbedUrl(ev.url, ev.type);
+        body.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" class="w-full h-[65vh] border-0 bg-white" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      }
+
+      const delBtn = document.getElementById('viewer-delete-btn');
+      if (state.isTeacherMode) {
+        delBtn.classList.remove('hidden');
+        delBtn.onclick = () => requestDelete(ev.id, ev.title);
+      } else {
+        delBtn.classList.add('hidden');
+      }
+
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById('viewer-modal').classList.remove('hidden');
+      document.getElementById('add-evidence-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('change-pin-modal').classList.add('hidden');
+      document.getElementById('edit-content-modal').classList.add('hidden');
+    };
+
+    function requestDelete(evId, title) {
+      state.pendingDeleteId = evId;
+      document.getElementById('confirm-text').textContent = `ต้องการลบ "${title}" ออกจากคลังหลักฐานใช่หรือไม่?`;
+      document.getElementById('viewer-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+      const id = state.pendingDeleteId;
+      if (!id) return;
+      try {
+        if (state.db && state.user && !id.startsWith('local-')) {
+          await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'pa2570_evidences', id));
+        } else {
+          state.evidences = state.evidences.filter(e => e.id !== id);
+          saveLocalBackup();
+          renderSidebar();
+          renderMainContent();
+        }
+        closeAllModals();
+        showToast('ลบหลักฐานเรียบร้อยแล้ว', 'info');
+      } catch (err) {
+        console.error(err);
+        showToast('ไม่สามารถลบข้อมูลได้', 'error');
+      }
+    });
+
+    // =========================================================================
+    // 8. REAL-TIME SEARCH
+    // =========================================================================
+    const searchInput = document.getElementById('search-input');
+    const searchDropdown = document.getElementById('search-results');
+
+    const searchableItems = [
+      { id: 'workload', label: 'ภาระงานตามเกณฑ์ ก.ค.ศ. (24 ชม./สัปดาห์)', category: 'ส่วนที่ 1' },
+      ...PA_DATA.domains.flatMap(d => d.indicators.map(i => ({
+        id: i.id,
+        label: `ตัวชี้วัดที่ ${i.code} ${i.title}`,
+        category: d.shortTitle,
+        keywords: `${i.tasks.join(' ')} ${i.outcomes.join(' ')}`
+      }))),
+      ...PA_DATA.challenges.map(c => ({
+        id: c.id,
+        label: c.title,
+        category: `ประเด็นท้าทายที่ ${c.number}`,
+        keywords: c.problem
+      }))
+    ];
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        searchDropdown.classList.add('hidden');
+        return;
+      }
+      const matches = searchableItems.filter(item =>
+        item.label.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        (item.keywords && item.keywords.toLowerCase().includes(q))
+      ).slice(0, 8);
+
+      if (matches.length === 0) {
+        searchDropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">ไม่พบหัวข้อที่ค้นหา</div>`;
+      } else {
+        searchDropdown.innerHTML = matches.map(m => `
+          <button onclick="selectSearchResult('${m.id}')" class="w-full text-left px-4 py-2.5 hover:bg-navy-50 transition block">
+            <div class="text-[10px] font-heading font-bold text-gold-600">${m.category}</div>
+            <div class="text-xs font-heading font-semibold text-navy-900 truncate">${m.label}</div>
+          </button>
+        `).join('');
+      }
+      searchDropdown.classList.remove('hidden');
+    });
+
+    window.selectSearchResult = function(id) {
+      searchInput.value = '';
+      searchDropdown.classList.add('hidden');
+      navigateTo(id);
+    };
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 9. BOOTSTRAP APPLICATION
+    // =========================================================================
+    updateModeButtons();
+    renderSidebar();
+    renderMainContent();
+    loadInitialData().then(() => initFirebase());
+  </script>
+</body>
+</html>
