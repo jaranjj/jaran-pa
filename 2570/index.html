@@ -249,10 +249,10 @@
 
       <!-- Right Controls: Cloud Sync Status & Mode Toggle -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Cloud Status Badge -->
-        <div id="sync-status" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-heading">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>กำลังเชื่อมต่อ...</span>
+        <!-- Cloud Status Badge (Visible in Teacher Mode Only) -->
+        <div id="sync-status" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-heading">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>พร้อมใช้งาน</span>
         </div>
 
         <!-- Evaluator / Teacher Mode Toggle -->
@@ -984,7 +984,9 @@
       db: null,
       user: null,
       appId: typeof __app_id !== 'undefined' ? __app_id : 'pa2570-jaran-banpakhui',
-      isCloudConnected: false
+      isCloudConnected: false,
+      loadedFromJson: false,
+      syncStatus: { connected: false, label: 'พร้อมใช้งาน' }
     };
 
     const LOCAL_STORAGE_KEY = 'pa2570_jaran_evidences_v1';
@@ -1288,7 +1290,11 @@
       applyTeacherAvatar(savedAvatar || jsonAvatarUrl || 'jaran-Profile_resize.jpg');
 
       if (loadedFromJson) {
+        state.loadedFromJson = true;
         updateSyncStatus(true, "โหลดจาก data.json");
+      } else {
+        state.loadedFromJson = false;
+        updateSyncStatus(false, state.evidences.length > 0 ? "บันทึกในเครื่อง (รอส่งออก JSON)" : "พร้อมบันทึกหลักฐาน");
       }
       renderSidebar();
       renderMainContent();
@@ -1447,21 +1453,23 @@
         );
       } catch (err) {
         console.warn("Running in local / data.json mode:", err.message);
-        if (state.evidences.length === 0) {
-          updateSyncStatus(false, "โหมดพร้อมขึ้น GitHub/Vercel");
+        if (!state.loadedFromJson) {
+          updateSyncStatus(false, state.evidences.length > 0 ? "บันทึกในเครื่อง (รอส่งออก JSON)" : "พร้อมบันทึกหลักฐาน");
         }
       }
     }
 
     function updateSyncStatus(connected, label = "") {
+      state.syncStatus = { connected, label };
       const statusEl = document.getElementById('sync-status');
       if (!statusEl) return;
+      const visibilityCls = state.isTeacherMode ? 'hidden sm:flex' : 'hidden';
       if (connected) {
-        statusEl.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-heading";
+        statusEl.className = `${visibilityCls} items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-heading`;
         statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${label || 'บันทึกคลาวด์อัตโนมัติ'}</span>`;
       } else {
-        statusEl.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-heading";
-        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${label || 'บันทึกในเครื่อง / data.json'}</span>`;
+        statusEl.className = `${visibilityCls} items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-heading`;
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${label || 'บันทึกในเครื่อง (รอส่งออก JSON)'}</span>`;
       }
     }
 
@@ -1643,6 +1651,9 @@
       const teacherTools = document.getElementById('sidebar-teacher-tools');
       if (teacherTools) {
         teacherTools.classList.toggle('hidden', !state.isTeacherMode);
+      }
+      if (state.syncStatus) {
+        updateSyncStatus(state.syncStatus.connected, state.syncStatus.label);
       }
       if (state.isTeacherMode) {
         btnTeach.className = "px-3 py-1.5 rounded-lg font-semibold bg-navy-900 text-white shadow-sm transition flex items-center gap-1.5";
@@ -2498,6 +2509,7 @@
           // Local / data.json mode
           state.evidences.unshift({ id: 'local-' + Date.now(), ...newDoc });
           saveLocalBackup();
+          updateSyncStatus(false, 'มีข้อมูลใหม่ (รอส่งออก JSON)');
           renderSidebar();
           renderMainContent();
         }
@@ -2570,6 +2582,7 @@
         } else {
           state.evidences = state.evidences.filter(e => e.id !== id);
           saveLocalBackup();
+          updateSyncStatus(false, 'มีการแก้ไข (รอส่งออก JSON)');
           renderSidebar();
           renderMainContent();
         }
