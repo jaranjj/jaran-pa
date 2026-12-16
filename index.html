@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Portfolio วPA | นายจรัล จันทิพย์ โรงเรียนบ้านป่าขุย</title>
 
+  <!-- Open Graph / LINE / Social Share Meta Tags -->
+  <meta name="description" content="แฟ้มสะสมงานอิเล็กทรอนิกส์ (E-Portfolio) ตามข้อตกลงในการพัฒนางาน (วPA) นายจรัล จันทิพย์ ครูชำนาญการพิเศษ โรงเรียนบ้านป่าขุย" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jaran.banpakhui.ac.th/" />
+  <meta property="og:title" content="E-Portfolio วPA | นายจรัล จันทิพย์ โรงเรียนบ้านป่าขุย" />
+  <meta property="og:description" content="ศูนย์รวมรายงานผลการปฏิบัติงานและพัฒนางานตามข้อตกลง (วPA) รายปีงบประมาณ โรงเรียนบ้านป่าขุย สพป.เชียงใหม่ เขต 1" />
+  <meta property="og:image" content="https://jaran.banpakhui.ac.th/jaran-Profile_resize.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <!-- Favicon โลโก้โรงเรียนบ้านป่าขุย -->
   <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="pakhui292x396.jpg" />
 
@@ -15,6 +24,9 @@
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -69,9 +81,7 @@
   <header class="bg-navy-900 text-white border-b border-navy-800 sticky top-0 z-30 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="school-logo-slot w-9 h-11 flex items-center justify-center shrink-0">
-          <img src="pakhui292x396.jpg" alt="ตราโรงเรียนบ้านป่าขุย" class="w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
-        </div>
+        <div class="school-logo-slot w-9 h-11 flex items-center justify-center shrink-0"></div>
         <div class="min-w-0">
           <div class="font-heading font-bold text-sm sm:text-base text-white truncate">โรงเรียนบ้านป่าขุย</div>
           <div class="text-xs text-gold-400 font-heading font-medium truncate">E-Portfolio วPA • นายจรัล จันทิพย์</div>
@@ -79,6 +89,10 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button type="button" onclick="openPortalQrModal()" title="QR Code สำหรับแปะเอกสาร/สไลด์นำเสนอ" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 hover:text-white text-xs font-heading transition border border-navy-700">
+          <i class="fa-solid fa-qrcode text-gold-400"></i>
+          <span class="hidden sm:inline">QR Code</span>
+        </button>
         <a href="https://www.banpakhui.ac.th" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 hover:text-white text-xs font-heading transition border border-navy-700">
           <i class="fa-solid fa-globe text-gold-400"></i>
           <span>เว็บโรงเรียน</span>
@@ -101,17 +115,13 @@
       <div class="flex flex-col md:flex-row items-center gap-7 md:gap-10">
         <!-- Teacher Portrait with School Emblem Badge -->
         <div class="relative shrink-0">
-          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-gold-400/80 shadow-2xl bg-navy-800 flex items-center justify-center">
-            <img
-              src="jaran-Profile_resize.jpg"
-              alt="นายจรัล จันทิพย์"
-              class="w-full h-full object-cover object-top"
-              onerror="this.parentElement.innerHTML='<div class=\'text-center text-gold-400 font-heading\'><i class=\'fa-solid fa-user-tie text-5xl mb-1 block\'></i><span class=\'text-xs font-semibold\'>นายจรัล จันทิพย์</span></div>'"
-            />
+          <div id="teacher-portrait-slot" class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-gold-400/80 shadow-2xl bg-navy-800 flex items-center justify-center">
+            <div class="text-center text-gold-400 font-heading">
+              <i class="fa-solid fa-user-tie text-5xl mb-1 block"></i>
+              <span class="text-xs font-semibold">นายจรัล จันทิพย์</span>
+            </div>
           </div>
-          <div class="school-logo-slot w-12 h-14 absolute -bottom-3 -right-3 flex items-center justify-center">
-            <img src="pakhui292x396.jpg" alt="ตราโรงเรียนบ้านป่าขุย" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" />
-          </div>
+          <div class="school-logo-slot w-12 h-14 absolute -bottom-3 -right-3 flex items-center justify-center"></div>
         </div>
 
         <!-- Teacher Academic Profile -->
@@ -217,6 +227,23 @@
               <li>ชุดกิจกรรมการเรียนรู้วิทยาศาสตร์ PBL เรื่อง <strong>วงจรไฟฟ้าอย่างง่าย</strong></li>
               <li>ทักษะการคิดเชิงคำนวณ (PBL) ร่วมกับ <strong>App Lab บน Code.org</strong></li>
             </ul>
+          </div>
+
+          <!-- Live Progress synced automatically from ./2570/data.json -->
+          <div id="pa2570-progress-box" class="bg-navy-50/80 border border-navy-100 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-heading">
+              <span class="font-semibold text-navy-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-line text-gold-600"></i>
+                ความคืบหน้าคลังหลักฐาน
+              </span>
+              <span id="pa2570-progress-pct" class="font-bold text-gold-700">--%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="pa2570-progress-bar" class="h-full bg-gradient-to-r from-navy-800 to-gold-500 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <div id="pa2570-progress-meta" class="text-[11px] text-slate-600 font-heading">
+              พร้อมเข้าชมรายงานและคลังหลักฐานปีงบประมาณ 2570
+            </div>
           </div>
         </div>
 
@@ -380,9 +407,7 @@
   <footer class="border-t border-slate-200 bg-white py-6 px-6">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3.5 text-center sm:text-left">
-        <div class="school-logo-slot w-10 h-12 flex items-center justify-center shrink-0">
-          <img src="pakhui292x396.jpg" alt="ตราโรงเรียนบ้านป่าขุย" class="w-full h-full object-contain" />
-        </div>
+        <div class="school-logo-slot w-10 h-12 flex items-center justify-center shrink-0"></div>
         <div class="space-y-0.5">
           <div class="font-heading font-bold text-sm text-navy-900">โรงเรียนบ้านป่าขุย • สำนักงานเขตพื้นที่การศึกษาประถมศึกษาเชียงใหม่ เขต 1</div>
           <div class="text-xs text-slate-600">หมู่ที่ 3 ตำบลสันปูเลย อำเภอดอยสะเก็ด จังหวัดเชียงใหม่ 50220</div>
@@ -399,6 +424,46 @@
       </div>
     </div>
   </footer>
+
+  <!-- QR Code Share & Download Modal -->
+  <div id="portal-qr-backdrop" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if(event.target === this) closePortalQrModal()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+            <i class="fa-solid fa-qrcode text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-base">QR Code หน้าหลัก E-Portfolio</h3>
+            <p class="text-[11px] text-slate-300">สำหรับแปะปกเอกสาร PA 1/ส หรือสไลด์นำเสนอ</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePortalQrModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-navy-800 transition" aria-label="ปิดหน้าต่าง">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6 text-center space-y-4">
+        <div class="inline-block p-4 bg-white rounded-2xl border-2 border-navy-100 shadow-sm">
+          <div id="portal-qr-container" class="w-48 h-48 mx-auto flex items-center justify-center"></div>
+        </div>
+        <div class="space-y-0.5">
+          <div class="font-heading font-bold text-sm text-navy-900">นายจรัล จันทิพย์ • โรงเรียนบ้านป่าขุย</div>
+          <div class="text-xs font-heading text-gold-700 font-semibold break-all">https://jaran.banpakhui.ac.th</div>
+        </div>
+        <p id="portal-qr-status" class="hidden text-xs font-heading text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-1.5 px-3"></p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="copyPortalUrl()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-heading font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-regular fa-copy"></i>
+            <span>คัดลอกลิงก์</span>
+          </button>
+          <button type="button" onclick="downloadPortalQrPng()" class="py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-sm">
+            <i class="fa-solid fa-download text-gold-400"></i>
+            <span>บันทึก PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Auto White-Background Removal for School Logo (Same Engine as PA 2570) -->
   <script>
@@ -528,26 +593,203 @@
       return canvas.toDataURL('image/png');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
+    function applyFallbackSchoolLogo() {
+      document.querySelectorAll('.school-logo-slot').forEach(slot => {
+        slot.innerHTML = SCHOOL_LOGO_FALLBACK_SVG;
+      });
+    }
+
+    function isHttpOrigin() {
+      return window.location && (window.location.protocol === 'https:' || window.location.protocol === 'http:');
+    }
+
+    async function loadSchoolLogoSafely() {
+      applyFallbackSchoolLogo();
+      if (!isHttpOrigin() && window.location.protocol !== 'file:') return;
+
+      try {
+        let imgSrc = 'pakhui292x396.jpg';
+        if (isHttpOrigin()) {
+          const res = await fetch('./pakhui292x396.jpg', { cache: 'force-cache' });
+          if (!res.ok) return;
+          const contentType = res.headers.get('content-type') || '';
+          if (!contentType.startsWith('image/')) return;
+          const blob = await res.blob();
+          imgSrc = URL.createObjectURL(blob);
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const cleanPng = removeOuterWhiteBackground(img, 420) || imgSrc;
+            document.querySelectorAll('.school-logo-slot').forEach(slot => {
+              slot.innerHTML = `<img src="${cleanPng}" alt="ตราโรงเรียนบ้านป่าขุย" class="w-full h-full object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]" />`;
+            });
+            const fav = document.getElementById('dynamic-favicon');
+            if (fav) fav.href = cleanPng;
+          } catch (_) {
+            applyFallbackSchoolLogo();
+          }
+        };
+        img.onerror = () => applyFallbackSchoolLogo();
+        img.src = imgSrc;
+      } catch (_) {
+        applyFallbackSchoolLogo();
+      }
+    }
+
+    async function loadTeacherPortraitSafely() {
+      const slot = document.getElementById('teacher-portrait-slot');
+      if (!slot) return;
+      if (!isHttpOrigin() && window.location.protocol !== 'file:') return;
+
+      try {
+        if (isHttpOrigin()) {
+          const res = await fetch('./jaran-Profile_resize.jpg', { cache: 'force-cache' });
+          if (!res.ok) return;
+          const contentType = res.headers.get('content-type') || '';
+          if (!contentType.startsWith('image/')) return;
+          const blob = await res.blob();
+          const objUrl = URL.createObjectURL(blob);
+          slot.innerHTML = `<img src="${objUrl}" alt="นายจรัล จันทิพย์" class="w-full h-full object-cover object-top" />`;
+        } else {
+          const img = new Image();
+          img.onload = () => {
+            slot.innerHTML = `<img src="jaran-Profile_resize.jpg" alt="นายจรัล จันทิพย์" class="w-full h-full object-cover object-top" />`;
+          };
+          img.src = 'jaran-Profile_resize.jpg';
+        }
+      } catch (_) {}
+    }
+
+    function initPortalPage() {
+      loadSchoolLogoSafely();
+      loadTeacherPortraitSafely();
+      loadPa2570LiveProgress();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initPortalPage);
+    } else {
+      initPortalPage();
+    }
+
+    async function loadPa2570LiveProgress() {
+      const pctEl = document.getElementById('pa2570-progress-pct');
+      const barEl = document.getElementById('pa2570-progress-bar');
+      const metaEl = document.getElementById('pa2570-progress-meta');
+      if (!pctEl || !barEl || !metaEl) return;
+
+      if (!isHttpOrigin()) {
+        pctEl.textContent = '0%';
+        barEl.style.width = '0%';
+        metaEl.textContent = 'พร้อมเข้าชมและบันทึกหลักฐานปีงบประมาณ 2570';
+        return;
+      }
+
+      try {
+        const res = await fetch('./2570/data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('data.json not found');
+        const json = await res.json();
+        const evidences = Array.isArray(json.evidences) ? json.evidences : [];
+        const coveredTargets = new Set(evidences.map(item => item.targetId).filter(Boolean));
+        const totalTargets = 17; // 15 indicators + 2 challenges
+        const pct = Math.min(100, Math.round((coveredTargets.size / totalTargets) * 100));
+
+        pctEl.textContent = pct + '%';
+        barEl.style.width = pct + '%';
+        metaEl.textContent = `บันทึกหลักฐานแล้ว ${evidences.length} รายการ (ครบ ${coveredTargets.size}/${totalTargets} หัวข้อ)`;
+      } catch (_) {
+        pctEl.textContent = '0%';
+        barEl.style.width = '0%';
+        metaEl.textContent = 'พร้อมเข้าชมและบันทึกหลักฐานปีงบประมาณ 2570';
+      }
+    }
+
+    const PORTAL_PUBLIC_URL = 'https://jaran.banpakhui.ac.th';
+    let portalQrBuilt = false;
+
+    function showPortalQrStatus(msg) {
+      const el = document.getElementById('portal-qr-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    window.openPortalQrModal = function() {
+      const backdrop = document.getElementById('portal-qr-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.remove('hidden');
+
+      const container = document.getElementById('portal-qr-container');
+      if (!portalQrBuilt && container) {
+        container.innerHTML = '';
         try {
-          const cleanPng = removeOuterWhiteBackground(img, 420) || 'pakhui292x396.jpg';
-          document.querySelectorAll('.school-logo-slot').forEach(slot => {
-            slot.innerHTML = `<img src="${cleanPng}" alt="ตราโรงเรียนบ้านป่าขุย" class="w-full h-full object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]" />`;
-          });
-          const fav = document.getElementById('dynamic-favicon');
-          if (fav) fav.href = cleanPng;
-        } catch (_) {}
-      };
-      img.onerror = () => {
-        document.querySelectorAll('.school-logo-slot').forEach(slot => {
-          slot.innerHTML = SCHOOL_LOGO_FALLBACK_SVG;
-        });
-      };
-      img.src = 'pakhui292x396.jpg';
-    });
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(container, {
+              text: PORTAL_PUBLIC_URL,
+              width: 192,
+              height: 192,
+              colorDark: '#0F294A',
+              colorLight: '#FFFFFF',
+              correctLevel: QRCode.CorrectLevel.H
+            });
+            portalQrBuilt = true;
+          } else {
+            container.innerHTML = '<div class="text-xs text-slate-500 font-heading">ไม่สามารถโหลดตัวสร้าง QR Code ได้</div>';
+          }
+        } catch (_) {
+          container.innerHTML = '<div class="text-xs text-slate-500 font-heading">ไม่สามารถสร้าง QR Code ได้ชั่วคราว</div>';
+        }
+      }
+    };
+// ... existing code ... -->
+    window.downloadPortalQrPng = function() {
+      try {
+        const container = document.getElementById('portal-qr-container');
+        const source = container ? (container.querySelector('canvas') || container.querySelector('img')) : null;
+        if (!source) return;
+
+        const card = document.createElement('canvas');
+        card.width = 520;
+        card.height = 640;
+        const ctx = card.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, card.width, card.height);
+
+        ctx.fillStyle = '#0F294A';
+        ctx.fillRect(0, 0, card.width, 108);
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(0, 108, card.width, 6);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 24px Prompt, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('E-Portfolio วPA รวมทุกปีงบประมาณ', card.width / 2, 48);
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '600 18px Prompt, sans-serif';
+        ctx.fillText('นายจรัล จันทิพย์ • โรงเรียนบ้านป่าขุย', card.width / 2, 84);
+
+        ctx.drawImage(source, 80, 148, 360, 360);
+
+        ctx.fillStyle = '#0F294A';
+        ctx.font = 'bold 20px Prompt, sans-serif';
+        ctx.fillText('jaran.banpakhui.ac.th', card.width / 2, 558);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '15px Sarabun, sans-serif';
+        ctx.fillText('สแกนเพื่อเข้าชมแฟ้มสะสมผลงาน วPA', card.width / 2, 594);
+
+        const link = document.createElement('a');
+        link.download = 'QR-Portal-Jaran-Banpakhui.png';
+        link.href = card.toDataURL('image/png');
+        link.click();
+        showPortalQrStatus('บันทึกรูปภาพ QR Code (PNG) เรียบร้อยแล้ว');
+      } catch (_) {
+        showPortalQrStatus('ไม่สามารถบันทึกรูปภาพได้ กรุณาลองใหม่อีกครั้ง');
+      }
+    };
   </script>
 </body>
 </html>
