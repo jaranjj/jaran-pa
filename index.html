@@ -771,7 +771,28 @@
         }
       }
     };
-// ... existing code ... -->
+
+    window.closePortalQrModal = function() {
+      const backdrop = document.getElementById('portal-qr-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+    };
+
+    window.copyPortalUrl = function() {
+      const ta = document.createElement('textarea');
+      ta.value = PORTAL_PUBLIC_URL;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showPortalQrStatus('คัดลอกลิงก์ https://jaran.banpakhui.ac.th แล้ว');
+      } catch (_) {
+        showPortalQrStatus('ไม่สามารถคัดลอกอัตโนมัติได้');
+      }
+      ta.remove();
+    };
+
     window.downloadPortalQrPng = function() {
       try {
         const container = document.getElementById('portal-qr-container');
